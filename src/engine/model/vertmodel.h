@@ -247,7 +247,9 @@ class vertmodel : public animmodel
              * @brief Returns a pointer to this object.
              *
              * There is no appropriate pointer to pass other than itself, since
-             * this is not a skeletal model
+             * this is not a skeletal model.
+             *
+             * @return a pointer to this vertmeshgroup
              */
             void *animkey() final;
             void cleanup() final;
