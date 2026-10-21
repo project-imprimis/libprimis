@@ -129,7 +129,14 @@ class model
                                        const std::optional<vec>,
                                        const std::optional<vec>,
                                        const std::optional<float>) = 0;
-        //returns the location and size of the model
+        /**
+         * @brief returns the location and size of the model
+         *
+         * The location is stored in the x,y,z channels of the vec and the size
+         * (scale factor) is stored in the w channel.
+         *
+         * @return location in x,y,z and scale factor in w
+         */
         virtual vec4<float> locationsize() const = 0;
         virtual void genshadowmesh(std::vector<triangle> &, const matrix4x3 &) const = 0;
 
