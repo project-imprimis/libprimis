@@ -69,8 +69,7 @@ enum ModelType
 class model
 {
     public:
-        //for spin, orientation: x = yaw, y = pitch, z = roll
-        vec orientation;
+        vec orientation; //x = yaw, y = pitch, z = roll
         bool shadow, alphashadow, depthoffset;
         std::unique_ptr<BIH> bih;
         vec bbextend;
@@ -146,7 +145,7 @@ class model
 
     protected:
         vec translate,
-            spin;
+            spin; //x = yaw, y = pitch, z = roll
         float scale;
         std::string name;
         vec bbcenter, bbradius, collidecenter, collideradius;
