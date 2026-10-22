@@ -775,6 +775,8 @@ class animmodel : public model
          *
          * Sets how shiny the model is. Each skin in this model will receive the
          * same specular value.
+         *
+         * @param spec the specular scale to set
          */
         void setspec(float spec) final;
         void setgloss(int gloss) final;
