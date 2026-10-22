@@ -117,7 +117,14 @@ class model
          */
         virtual bool alphatested() const = 0;
 
-        virtual void setshader(Shader *) = 0;
+        /**
+         * @brief Sets the shader for this model.
+         *
+         * Implemented in animmodel object. See animmodel for implementation details.
+         *
+         * @param s the shader to assign
+         */
+        virtual void setshader(Shader *s) = 0;
         virtual void setspec(float) = 0;
         virtual void setgloss(int) = 0;
         virtual void setglow(float, float, float) = 0;
