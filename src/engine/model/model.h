@@ -125,7 +125,15 @@ class model
          * @param s the shader to assign
          */
         virtual void setshader(Shader *s) = 0;
-        virtual void setspec(float) = 0;
+
+        /**
+         * @brief Sets the specular for this model.
+         *
+         * Implemented in animmodel object. See animmodel for implementation details.
+         *
+         * @param spec the specular scale to assign
+         */
+        virtual void setspec(float spec) = 0;
         virtual void setgloss(int) = 0;
         virtual void setglow(float, float, float) = 0;
         virtual void setalphatest(float) = 0;
