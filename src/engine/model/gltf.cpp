@@ -87,7 +87,6 @@ bool gltf::loaddefaultparts()
     return true;
 }
 
-
 gltf::GLTFMeshGroup::GLTFMeshGroup()
 {
 }
