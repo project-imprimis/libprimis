@@ -177,6 +177,8 @@ class model
          * @brief Constructs a new model object.
          *
          * The string passed will be consumed by the constructor.
+         *
+         * @param modelname model name string to be consumed by the constructor
          */
         model(std::string modelname) : orientation(0, 0, 0),
                                   shadow(true),
