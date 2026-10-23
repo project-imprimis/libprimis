@@ -34,6 +34,14 @@ extern void conoutfv(int type, const char *fmt, va_list args);
  */
 const char *getkeyname(int code);
 extern tagval *addreleaseaction(ident *id, int numargs);
+
+/**
+ * @brief Print to a stream f the binds in the binds vector
+ *
+ * Prints the binds for all three modes: player spectator and edit.
+ *
+ * @oaran f the stream to print to
+ */
 extern void writebinds(std::fstream& f);
 extern void writecompletions(std::fstream& f);
 

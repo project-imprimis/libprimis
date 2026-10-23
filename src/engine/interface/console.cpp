@@ -2,6 +2,7 @@
  * @file console.cpp
  * @brief Console buffer, console buffer display, and command line console buffer control
  */
+
 #include "../libprimis-headers/cube.h"
 #include "../../shared/stream.h"
 
@@ -1275,7 +1276,6 @@ tagval *addreleaseaction(ident *id, int numargs)
     return ra.args.data();
 }
 
-//print to a stream f the binds in the binds vector
 void writebinds(std::fstream& f)
 {
     static std::array<const char *, 3> cmds = { "bind", "specbind", "editbind" };
