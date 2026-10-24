@@ -33,6 +33,15 @@ extern void conoutfv(int type, const char *fmt, va_list args);
  * @return name associated in the current keymap
  */
 const char *getkeyname(int code);
+
+/**
+ * @brief Creates a new releaseaction and adds it to the releaseactions vector.
+ *
+ * @param id the ident action to attach to the new releaseaction
+ * @param numargs the number of args to assign to the releaseaction
+ *
+ * @return pointer to the args data of the created releaseaction
+ */
 extern tagval *addreleaseaction(ident *id, int numargs);
 
 /**
