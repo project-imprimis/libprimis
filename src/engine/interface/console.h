@@ -14,8 +14,11 @@ extern float rendercommand(float x, float y, float w);
  * @brief Renders the full sized console.
  *
  * The size of the actual console will be w*h less any console padding (conpad).
+ *
  * @param w width of the console area
  * @param h height of the console area
+ *
+ * @return the height of the full rendered console
  */
 extern float renderfullconsole(float w, float h);
 extern float renderconsole(float w, float h, float abovehud);
