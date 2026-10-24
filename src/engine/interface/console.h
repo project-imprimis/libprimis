@@ -40,7 +40,7 @@ extern tagval *addreleaseaction(ident *id, int numargs);
  *
  * Prints the binds for all three modes: player spectator and edit.
  *
- * @oaran f the stream to print to
+ * @param f the stream to print to
  */
 extern void writebinds(std::fstream& f);
 extern void writecompletions(std::fstream& f);
