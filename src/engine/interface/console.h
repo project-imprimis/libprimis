@@ -8,6 +8,21 @@
 
 extern void processkey(int code, bool isdown, int map);
 extern void processtextinput(const char *str, int len);
+
+/**
+ * @brief Renders the single command window.
+ *
+ * This is the window in which a new command is entered, and is separate from the
+ * console that contains the results.
+ *
+ * This console consists of a single line.
+ *
+ * @param x x position to draw at
+ * @param y y position to draw at
+ * @param w maximum console width
+ *
+ * @return height of rendered command window
+ */
 extern float rendercommand(float x, float y, float w);
 
 /**
