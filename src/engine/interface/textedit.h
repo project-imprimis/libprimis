@@ -327,6 +327,14 @@ class Editor final
          * @param ch the char to insert
          */
         void insert(char ch);
+
+        /**
+         * @brief Adds a file to the back of the text file.
+         *
+         * @param file the file stream to add to the end
+         *
+         * @return true if the file was read and fits within the limits of the textedit object
+         */
         bool readback(std::fstream& file);
 };
 
