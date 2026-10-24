@@ -106,7 +106,7 @@ class Editor final
 
         int maxx, maxy; // maxy=-1 if unlimited lines, 1 if single line editor
 
-        bool linewrap;
+        bool linewrap; // if true, wraps overlong lines
         int pixelwidth; // required for up/down/hit/draw/bounds
         int pixelheight; // -1 for variable sized, i.e. from bounds()
 
