@@ -144,7 +144,7 @@ class Editor final
          *
          * If no string is provided, the editor will be set to have no text.
          */
-        void clear(const char *init = "");
+        void clear(const char *init = nullptr);
 
         /**
          * @brief Clears and sets the editor's contents to the provided string.
