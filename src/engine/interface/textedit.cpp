@@ -265,14 +265,13 @@ void Editor::updateheight()
 
 void Editor::setfile(const char *fname)
 {
-    delete[] filename;
     if(fname)
     {
-        filename = newstring(fname);
+        filename = std::string(fname);
     }
     else
     {
-        filename = nullptr;
+        filename = "";
     }
 }
 
@@ -284,7 +283,7 @@ bool Editor::readback(std::fstream& file)
 
 void Editor::load()
 {
-    if(!filename)
+    if(filename.empty())
     {
         return;
     }
@@ -309,7 +308,7 @@ void Editor::load()
 
 void Editor::save()
 {
-    if(!filename)
+    if(filename.empty())
     {
         return;
     }
@@ -1096,9 +1095,9 @@ void textload(const char *file)
         textfocus->setfile(copypath(file));
         textfocus->load();
     }
-    else if(textfocus->filename)
+    else if(textfocus->filename.size())
     {
-        result(textfocus->filename);
+        result(textfocus->filename.c_str());
     }
 }
 
@@ -1118,7 +1117,7 @@ void textinit(std::string_view name, const char *file, const char *initval)
             break;
         }
     }
-    if(e && e->rendered && !e->filename && *file && (e->lines.empty() || (e->lines.size() == 1 && !std::strcmp(e->lines[0].text, initval))))
+    if(e && e->rendered && !e->filename.size() && *file && (e->lines.empty() || (e->lines.size() == 1 && !std::strcmp(e->lines[0].text, initval))))
     {
         e->setfile(copypath(file));
         e->load();

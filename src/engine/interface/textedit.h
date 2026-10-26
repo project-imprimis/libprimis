@@ -102,7 +102,7 @@ class Editor final
         int mode; //editor mode - 1= keep while focused, 2= keep while used in gui, 3= keep forever (i.e. until mode changes)
         bool active, rendered;
         std::string name;
-        const char *filename;
+        std::string filename;
 
         int maxx, // maxx=-1 if unlimited line length, otherwise defines line length in chars
             maxy; // maxy=-1 if unlimited lines, 1 if single line editor
@@ -114,7 +114,7 @@ class Editor final
         std::vector<EditLine> lines; // MUST always contain at least one line!
 
         Editor(std::string initname, int initmode, const char *initval) :
-            mode(initmode), active(true), rendered(false), name(initname), filename(nullptr),
+            mode(initmode), active(true), rendered(false), name(initname), filename(""),
             maxx(-1), maxy(-1), linewrap(false), pixelwidth(-1), pixelheight(-1),
             cx(0), cy(0), mx(-1), my(-1), scrolly(0)
         {
@@ -126,9 +126,6 @@ class Editor final
         ~Editor()
         {
             //printf("~editor %08x '%s'\n", this, name);
-            delete[] filename;
-
-            filename = nullptr;
             clear(nullptr);
         }
 
