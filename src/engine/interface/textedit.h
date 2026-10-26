@@ -104,7 +104,8 @@ class Editor final
         std::string name;
         const char *filename;
 
-        int maxx, maxy; // maxy=-1 if unlimited lines, 1 if single line editor
+        int maxx, // maxx=-1 if unlimited line length, otherwise defines line length in chars
+            maxy; // maxy=-1 if unlimited lines, 1 if single line editor
 
         bool linewrap; // if true, wraps overlong lines
         int pixelwidth; // required for up/down/hit/draw/bounds
