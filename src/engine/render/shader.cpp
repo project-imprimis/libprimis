@@ -1114,14 +1114,6 @@ void GlobalShaderParamUse::flush()
     version = param->version;
 }
 
-//localshaderparamstate
-
-LocalShaderParamState::LocalShaderParamState(GLint loc, GLsizei size, GLenum format) :
-    ShaderParamBinding(loc, size, format)
-{
-}
-
-
 void Shader::genattriblocs(const char *vs, const Shader *reusevs)
 {
     static int len = std::strlen("//:attrib");
