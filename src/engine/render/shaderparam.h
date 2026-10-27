@@ -57,7 +57,7 @@ struct LocalShaderParamState : ShaderParamBinding
     std::string name;
 
     LocalShaderParamState() {}
-    LocalShaderParamState(GLint loc, GLsizei size, GLenum format);
+    LocalShaderParamState(GLint initloc, GLsizei initsize, GLenum initformat);
 
 };
 
