@@ -57,7 +57,7 @@ class gltf final : public SkelLoader<gltf>
 
         struct GLTFHierarchy final
         {
-            string name;
+            std::string name;
             int parent, flags, start;
         };
 
