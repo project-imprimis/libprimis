@@ -989,16 +989,16 @@ static SDL_Surface *fixsurfaceformat(SDL_Surface *s)
     return s;
 }
 
-SDL_Surface *loadsurface(const char *name)
+SDL_Surface *loadsurface(std::string_view name)
 {
     SDL_Surface *s = nullptr;
-    stream *z = openzipfile(name, "rb");
+    stream *z = openzipfile(name.data(), "rb");
     if(z)
     {
         SDL_RWops *rw = z->rwops();
         if(rw)
         {
-            const char *ext = std::strrchr(name, '.');
+            const char *ext = std::strrchr(name.data(), '.');
             if(ext)
             {
                 ++ext;
@@ -1010,7 +1010,7 @@ SDL_Surface *loadsurface(const char *name)
     }
     if(!s)
     {
-        s = IMG_Load(findfile(name, "rb"));
+        s = IMG_Load(findfile(name.data(), "rb"));
     }
     return fixsurfaceformat(s);
 }

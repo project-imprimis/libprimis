@@ -121,7 +121,7 @@ extern const std::array<TexRotation, 8> texrotations;
 extern Texture *notexture;
 extern int maxvsuniforms;
 
-extern SDL_Surface *loadsurface(const char *name);
+extern SDL_Surface *loadsurface(std::string_view name);
 
 extern MatSlot &lookupmaterialslot(int slot, bool load = true);
 
