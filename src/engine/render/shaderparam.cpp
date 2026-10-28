@@ -96,6 +96,104 @@ LocalShaderParamState::LocalShaderParamState(GLint initloc, GLsizei initsize, GL
 {
 }
 
+// globalshaderparamuse
+
+GlobalShaderParamUse::GlobalShaderParamUse(GLint loc, GLsizei size, GLenum format, const GlobalShaderParamState *param, int version) :
+    ShaderParamBinding(loc, size, format),  param(param), version(version)
+    {
+    }
+
+void GlobalShaderParamUse::flush()
+{
+    if(version == param->version)
+    {
+        return;
+    }
+    switch(format)
+    {
+        case GL_BOOL:
+        case GL_FLOAT:
+        {
+            glUniform1fv(loc, size, param->fval.data());
+            break;
+        }
+        case GL_BOOL_VEC2:
+        case GL_FLOAT_VEC2:
+        {
+            glUniform2fv(loc, size, param->fval.data());
+            break;
+        }
+        case GL_BOOL_VEC3:
+        case GL_FLOAT_VEC3:
+        {
+            glUniform3fv(loc, size, param->fval.data());
+            break;
+        }
+        case GL_BOOL_VEC4:
+        case GL_FLOAT_VEC4:
+        {
+            glUniform4fv(loc, size, param->fval.data());
+            break;
+        }
+        case GL_INT:
+        {
+            glUniform1iv(loc, size, param->ival.data());
+            break;
+        }
+        case GL_INT_VEC2:
+        {
+            glUniform2iv(loc, size, param->ival.data());
+            break;
+        }
+        case GL_INT_VEC3:
+        {
+            glUniform3iv(loc, size, param->ival.data());
+            break;
+        }
+        case GL_INT_VEC4:
+        {
+            glUniform4iv(loc, size, param->ival.data());
+            break;
+        }
+        case GL_UNSIGNED_INT:
+        {
+            glUniform1uiv(loc, size, param->uval.data());
+            break;
+        }
+        case GL_UNSIGNED_INT_VEC2:
+        {
+            glUniform2uiv(loc, size, param->uval.data());
+            break;
+        }
+        case GL_UNSIGNED_INT_VEC3:
+        {
+            glUniform3uiv(loc, size, param->uval.data());
+            break;
+        }
+        case GL_UNSIGNED_INT_VEC4:
+        {
+            glUniform4uiv(loc, size, param->uval.data());
+            break;
+        }
+        case GL_FLOAT_MAT2:
+        {
+            glUniformMatrix2fv(loc, 1, GL_FALSE, param->fval.data());
+            break;
+        }
+        case GL_FLOAT_MAT3:
+        {
+            glUniformMatrix3fv(loc, 1, GL_FALSE, param->fval.data());
+            break;
+        }
+        case GL_FLOAT_MAT4:
+        {
+            glUniformMatrix4fv(loc, 1, GL_FALSE, param->fval.data());
+            break;
+        }
+    }
+    version = param->version;
+}
+
 //localshaderparam
 
 LocalShaderParam::LocalShaderParam(const char *newname) : name(newname), loc(-1)
