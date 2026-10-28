@@ -82,6 +82,13 @@ void GlobalShaderParam::set(const matrix4 &m)
 
 std::map<std::string, GlobalShaderParamState> globalparams;
 
+//ShaderParamBinding
+
+ShaderParamBinding::ShaderParamBinding(GLint loc, GLsizei size, GLenum format) :
+    loc(loc), size(size), format(format)
+{
+}
+
 //localshaderparamstate
 
 LocalShaderParamState::LocalShaderParamState(GLint initloc, GLsizei initsize, GLenum initformat) :
