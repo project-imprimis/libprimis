@@ -1725,12 +1725,12 @@ void vacollect::addcubeverts(VSlot &vslot, int orient, const vec *pos, ushort te
 
     vec4<float> sgen, tgen;
     calctexgen(vslot, orient, sgen, tgen);
-    std::array<vertex, Face_MaxVerts> verts;
+    std::array<vertex, Face_MaxVerts> cubeverts;
     std::array<int, Face_MaxVerts> index;
     std::array<vec, Face_MaxVerts> normals;
     for(int k = 0; k < numverts; ++k)
     {
-        vertex &v = verts[k];
+        vertex &v = cubeverts[k];
         v.pos = pos[k];
         v.tc = vec(sgen.dot(v.pos), tgen.dot(v.pos), 0);
         if(vinfo && vinfo[k].norm)
@@ -1800,7 +1800,7 @@ void vacollect::addcubeverts(VSlot &vslot, int orient, const vec *pos, ushort te
                       vslot.scroll.iszero() ? Orient_Any : orient,
                       layer&BlendLayer_Bottom ? layer : BlendLayer_Top,
                       alpha ? (vslot.refractscale > 0 ? Alpha_Refract : (vslot.alphaback ? Alpha_Back : Alpha_Front)) : Alpha_None);
-    addtris(vslot, orient, key, verts.data(), index.data(), numverts, tj);
+    addtris(vslot, orient, key, cubeverts.data(), index.data(), numverts, tj);
     if(grassy)
     {
         for(int i = 0; i < numverts-2; i += 2)
@@ -1816,17 +1816,17 @@ void vacollect::addcubeverts(VSlot &vslot, int orient, const vec *pos, ushort te
             }
             if(grassy > 1 && faces==3)
             {
-                addgrasstri(i, verts.data(), 4, texture);
+                addgrasstri(i, cubeverts.data(), 4, texture);
             }
             else
             {
                 if(faces&1)
                 {
-                    addgrasstri(i, verts.data(), 3, texture);
+                    addgrasstri(i, cubeverts.data(), 3, texture);
                 }
                 if(faces&2)
                 {
-                    addgrasstri(i+1, verts.data(), 3, texture);
+                    addgrasstri(i+1, cubeverts.data(), 3, texture);
                 }
             }
         }
