@@ -1839,7 +1839,7 @@ static VARF(vafacemin, 0, 96, 256*256, rootworld.allchanged());
 static VARF(vacubesize, 32, 128, 0x1000, rootworld.allchanged()); //note that performance drops off at low values -> large numbers of VAs
 
 //updates the va that contains the cube c
-int vacollect::updateva(std::array<cube, 8> &c, const ivec &co, int size, int csi)
+int vacollect::updateva(std::array<cube, 8> &c, const ivec &co, int vasize, int csi)
 {
     int ccount = 0,
         cmergemax  = vamergemax,
@@ -1849,7 +1849,7 @@ int vacollect::updateva(std::array<cube, 8> &c, const ivec &co, int size, int cs
     {
         int count = 0,
             childpos = varoot.size();
-        ivec o(i, co, size);                                    //translate cube vector to world vector
+        ivec o(i, co, vasize);                                    //translate cube vector to world vector
         vamergemax = 0;
         vahasmerges = 0;
         if(c[i].ext && c[i].ext->va)
@@ -1857,7 +1857,7 @@ int vacollect::updateva(std::array<cube, 8> &c, const ivec &co, int size, int cs
             varoot.push_back(c[i].ext->va);
             if(c[i].ext->va->hasmerges&Merge_Origin)
             {
-                findmergedfaces(c[i], o, size, csi, csi);
+                findmergedfaces(c[i], o, vasize, csi, csi);
             }
         }
         else
@@ -1868,7 +1868,7 @@ int vacollect::updateva(std::array<cube, 8> &c, const ivec &co, int size, int cs
                 {
                     entstack.push_back(c[i].ext->ents);
                 }
-                count += updateva(*c[i].children, o, size/2, csi-1);
+                count += updateva(*c[i].children, o, vasize/2, csi-1);
                 if(c[i].ext && c[i].ext->ents)
                 {
                     entstack.pop_back();
@@ -1876,12 +1876,12 @@ int vacollect::updateva(std::array<cube, 8> &c, const ivec &co, int size, int cs
             }
             else
             {
-                count += setcubevisibility(c[i], o, size);
+                count += setcubevisibility(c[i], o, vasize);
             }
             int tcount = count + (csi <= maxmergelevel ? vamerges[csi].size() : 0);
-            if(tcount > vafacemax || (tcount >= vafacemin && size >= vacubesize) || size == std::min(0x1000, rootworld.mapsize()/2))
+            if(tcount > vafacemax || (tcount >= vafacemin && vasize >= vacubesize) || vasize == std::min(0x1000, rootworld.mapsize()/2))
             {
-                setva(c[i], o, size, csi);
+                setva(c[i], o, vasize, csi);
                 if(c[i].ext && c[i].ext->va)
                 {
                     while(static_cast<long>(varoot.size()) > childpos)
@@ -1892,7 +1892,7 @@ int vacollect::updateva(std::array<cube, 8> &c, const ivec &co, int size, int cs
                         child->parent = c[i].ext->va;
                     }
                     varoot.push_back(c[i].ext->va);
-                    if(vamergemax > size)
+                    if(vamergemax > vasize)
                     {
                         cmergemax = std::max(cmergemax, vamergemax);
                         chasmerges |= vahasmerges&~Merge_Use;
