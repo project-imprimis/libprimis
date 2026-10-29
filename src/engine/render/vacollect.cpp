@@ -404,7 +404,14 @@ class vacollect final
         // verts is an array of length numverts
         void addtris(const VSlot &vslot, int orient, const SortKey &key, vertex *verts, const int *index, int numverts, int tj);
 
-        // verts is an array of length face + 2 or face + 3
+        /**
+         * @brief Adds grass to the specified face.
+         *
+         * @param face index of which face to cover
+         * @param verts information about grass texs' face, array of vertices, must be face + 2 or face + 3 long
+         * @param numv number of grass vertices
+         * @param texture index for the grass texture to use
+         */
         void addgrasstri(int face, const vertex *verts, int numv, ushort texture);
         vtxarray *newva(const ivec &o, int size);
         void rendercube(cube &c, const ivec &co, int size, int csi, int &maxlevel); // creates vertices and indices ready to be put into a va
@@ -1261,10 +1268,6 @@ void vacollect::addtris(const VSlot &vslot, int orient, const SortKey &key, vert
     }
 }
 
-//face: index of which face to cover
-//verts: information about grass texs' face, array of vertices, must be >= face+3 long
-//numv: number of grass vertices
-//texture: index for the grass texture to use
 void vacollect::addgrasstri(int face, const vertex *verts, int numv, ushort texture)
 {
     grasstris.emplace_back();
