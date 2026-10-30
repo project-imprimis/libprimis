@@ -416,7 +416,7 @@ class vacollect final
         vtxarray *newva(const ivec &o, int size);
         void rendercube(cube &c, const ivec &co, int size, int csi, int &maxlevel); // creates vertices and indices ready to be put into a va
         void finddecals(const vtxarray *va);
-        void calcgeombb(const ivec &co, int size, ivec &bbmin, ivec &bbmax) const;
+        void calcgeombb(const ivec &co, int vsize, ivec &bbmin, ivec &bbmax) const;
         void setva(cube &c, const ivec &co, int size, int csi);
         void gencubeverts(const cube &c, const ivec &co, int size);
         void addmergedverts(int level, const ivec &o);
@@ -1554,11 +1554,11 @@ void vacollect::rendercube(cube &c, const ivec &co, int size, int csi, int &maxl
     }
 }
 
-void vacollect::calcgeombb(const ivec &co, int size, ivec &bbmin, ivec &bbmax) const
+void vacollect::calcgeombb(const ivec &co, int vsize, ivec &bbmin, ivec &bbmax) const
 {
     vec vmin(co),
         vmax = vmin;
-    vmin.add(size);
+    vmin.add(vsize);
 
     for(size_t i = 0; i < verts.size(); i++)
     {
