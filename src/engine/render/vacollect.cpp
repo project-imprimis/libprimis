@@ -802,20 +802,20 @@ void vacollect::gendecal(const extentity &e, const DecalSlot &s, const decalkey 
         clipoffset = orient.transposedtransform(center).msub(size, 0.5f);
     for(size_t i = 0; i < texs.size(); i++)
     {
-        const SortKey &k = texs[i];
-        if(k.layer == BlendLayer_Blend || k.alpha != Alpha_None)
+        const SortKey &sk = texs[i];
+        if(sk.layer == BlendLayer_Blend || sk.alpha != Alpha_None)
         {
             continue;
         }
-        const sortval &t = indices[k];
+        const sortval &t = indices[sk];
         if(t.tris.empty())
         {
             continue;
         }
         decalkey tkey(key);
-        if(shouldreuseparams(s, lookupvslot(k.tex, false)))
+        if(shouldreuseparams(s, lookupvslot(sk.tex, false)))
         {
-            tkey.reuse = k.tex;
+            tkey.reuse = sk.tex;
         }
         for(size_t j = 0; j < t.tris.size(); j += 3)
         {
