@@ -414,7 +414,7 @@ class vacollect final
          */
         void addgrasstri(int face, const vertex *verts, int numv, ushort texture);
         vtxarray *newva(const ivec &o, int size);
-        void rendercube(cube &c, const ivec &co, int size, int csi, int &maxlevel); // creates vertices and indices ready to be put into a va
+        void rendercube(cube &c, const ivec &co, int csize, int csi, int &maxlevel); // creates vertices and indices ready to be put into a va
         void finddecals(const vtxarray *va);
         void calcgeombb(const ivec &co, int vsize, ivec &bbmin, ivec &bbmax) const;
         void setva(cube &c, const ivec &co, int size, int csi);
@@ -1480,7 +1480,7 @@ void vacollect::finddecals(const vtxarray *va)
     }
 }
 
-void vacollect::rendercube(cube &c, const ivec &co, int size, int csi, int &maxlevel)
+void vacollect::rendercube(cube &c, const ivec &co, int csize, int csi, int &maxlevel)
 {
     if(c.ext && c.ext->va)
     {
@@ -1495,9 +1495,9 @@ void vacollect::rendercube(cube &c, const ivec &co, int size, int csi, int &maxl
         c.escaped = 0;
         for(int i = 0; i < 8; ++i)
         {
-            ivec o(i, co, size/2);
+            ivec o(i, co, csize/2);
             int level = -1;
-            rendercube((*c.children)[i], o, size/2, csi-1, level);
+            rendercube((*c.children)[i], o, csize/2, csi-1, level);
             if(level >= csi)
             {
                 c.escaped |= 1<<i;
@@ -1526,15 +1526,15 @@ void vacollect::rendercube(cube &c, const ivec &co, int size, int csi, int &maxl
 
     if(!(c.isempty()))
     {
-        gencubeverts(c, co, size);
+        gencubeverts(c, co, csize);
         if(c.merged)
         {
-            maxlevel = std::max(maxlevel, genmergedfaces(c, co, size));
+            maxlevel = std::max(maxlevel, genmergedfaces(c, co, csize));
         }
     }
     if(c.material != Mat_Air)
     {
-        genmatsurfs(c, co, size, matsurfs);
+        genmatsurfs(c, co, csize, matsurfs);
     }
     if(c.ext && c.ext->ents)
     {
