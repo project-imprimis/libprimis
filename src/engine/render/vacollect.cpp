@@ -1400,12 +1400,12 @@ void vacollect::gencubeverts(const cube &c, const ivec &co, int size)
 }
 
 
-vtxarray *vacollect::newva(const ivec &o, int size)
+vtxarray *vacollect::newva(const ivec &o, int vsize)
 {
     vtxarray *va = new vtxarray;
     va->parent = nullptr;
     va->o = o;
-    va->size = size;
+    va->size = vsize;
     va->curvfc = ViewFrustumCull_NotVisible;
     va->occluded = Occlude_Nothing;
     va->query = nullptr;
