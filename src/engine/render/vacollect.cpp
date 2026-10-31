@@ -401,7 +401,7 @@ class vacollect final
         void addcubeverts(VSlot &vslot, int orient, const vec *pos, ushort texture, const vertinfo *vinfo, int numverts, int tj = -1, int grassy = 0, bool alpha = false, int layer = BlendLayer_Top);
 
         // verts is an array of length numverts
-        void addtris(const VSlot &vslot, int orient, const SortKey &key, vertex *verts, const int *index, int numverts, int tj);
+        void addtris(const VSlot &vslot, int orient, const SortKey &key, vertex *tverts, const int *index, int numverts, int tj);
 
         /**
          * @brief Adds grass to the specified face.
@@ -1098,7 +1098,7 @@ static int setcubevisibility(cube &c, const ivec &co, int size)
 
 //index array must be >= numverts long
 //verts array must be >= Face_MaxVerts + 1 and >= numverts long
-void vacollect::addtris(const VSlot &vslot, int orient, const SortKey &key, vertex *verts, const int *index, int numverts, int tj)
+void vacollect::addtris(const VSlot &vslot, int orient, const SortKey &key, vertex *tverts, const int *index, int numverts, int tj)
 {
     int &total = key.tex == Default_Sky ? skytris : worldtris,
          edge  = orient*(Face_MaxVerts+1);
@@ -1195,8 +1195,8 @@ void vacollect::addtris(const VSlot &vslot, int orient, const SortKey &key, vert
                 {
                     int e1 = cedge%(Face_MaxVerts+1),
                         e2 = (e1+1)%numverts;
-                    vertex &v1 = verts[e1],
-                           &v2 = verts[e2];
+                    vertex &v1 = tverts[e1],
+                           &v2 = tverts[e2];
                     ivec d(vec(v2.pos).sub(v1.pos).mul(8));
                     int axis = std::abs(d.x) > std::abs(d.y) ? (std::abs(d.x) > std::abs(d.z) ? 0 : 2) : (std::abs(d.y) > std::abs(d.z) ? 1 : 2);
                     if(d[axis] < 0)
