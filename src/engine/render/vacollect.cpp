@@ -1313,7 +1313,7 @@ void vacollect::addgrasstri(int face, const vertex *grassverts, int numv, ushort
     g.texture = texture;
 }
 
-void vacollect::gencubeverts(const cube &c, const ivec &co, int size)
+void vacollect::gencubeverts(const cube &c, const ivec &co, int csize)
 {
     if(!(c.visible&0xC0))
     {
@@ -1331,7 +1331,7 @@ void vacollect::gencubeverts(const cube &c, const ivec &co, int size)
     int tj = filltjoints && c.ext ? c.ext->tjoints : -1, vis;
     for(int i = 0; i < 6; ++i)
     {
-        if(vismask&(1<<i) && (vis = visibletris(c, i, co, size)))
+        if(vismask&(1<<i) && (vis = visibletris(c, i, co, csize)))
         {
             vec pos[Face_MaxVerts];
             vertinfo *genverts = nullptr;
@@ -1347,7 +1347,7 @@ void vacollect::gencubeverts(const cube &c, const ivec &co, int size)
                 }
                 if(!flataxisface(c, i))
                 {
-                    convex = faceconvexity(genverts, numverts, size);
+                    convex = faceconvexity(genverts, numverts, csize);
                 }
             }
             else
@@ -1360,15 +1360,15 @@ void vacollect::gencubeverts(const cube &c, const ivec &co, int size)
                 }
                 int order = vis&4 || convex < 0 ? 1 : 0;
                 vec vo(co);
-                pos[numverts++] = vec(v[order]).mul(size/8.0f).add(vo);
+                pos[numverts++] = vec(v[order]).mul(csize/8.0f).add(vo);
                 if(vis&1)
                 {
-                    pos[numverts++] = vec(v[order+1]).mul(size/8.0f).add(vo);
+                    pos[numverts++] = vec(v[order+1]).mul(csize/8.0f).add(vo);
                 }
-                pos[numverts++] = vec(v[order+2]).mul(size/8.0f).add(vo);
+                pos[numverts++] = vec(v[order+2]).mul(csize/8.0f).add(vo);
                 if(vis&2)
                 {
-                    pos[numverts++] = vec(v[(order+3)&3]).mul(size/8.0f).add(vo);
+                    pos[numverts++] = vec(v[(order+3)&3]).mul(csize/8.0f).add(vo);
                 }
             }
 
