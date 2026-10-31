@@ -1268,7 +1268,7 @@ void vacollect::addtris(const VSlot &vslot, int orient, const SortKey &key, vert
     }
 }
 
-void vacollect::addgrasstri(int face, const vertex *verts, int numv, ushort texture)
+void vacollect::addgrasstri(int face, const vertex *grassverts, int numv, ushort texture)
 {
     grasstris.emplace_back();
     GrassTri &g = grasstris.back();
@@ -1286,10 +1286,10 @@ void vacollect::addgrasstri(int face, const vertex *verts, int numv, ushort text
         i3 = face+2;
         i4 = numv > 3 ? face+3 : i3;
     }
-    g.v[0] = verts[i1].pos;
-    g.v[1] = verts[i2].pos;
-    g.v[2] = verts[i3].pos;
-    g.v[3] = verts[i4].pos;
+    g.v[0] = grassverts[i1].pos;
+    g.v[1] = grassverts[i2].pos;
+    g.v[2] = grassverts[i3].pos;
+    g.v[3] = grassverts[i4].pos;
     g.numv = numv;
     g.surface.toplane(g.v[0], g.v[1], g.v[2]);
     if(g.surface.z <= 0)
