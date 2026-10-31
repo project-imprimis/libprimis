@@ -364,7 +364,6 @@ class vacollect final
         int decaltris;
         std::vector<octaentities *> entstack;
 
-
         static constexpr int hashsize = 1<<13;
         std::array<int, hashsize> table;
 
@@ -491,6 +490,7 @@ int vacollect::addvert(const vertex &v)
     chain.emplace_back(table[h]);
     return table[h] = verts.size()-1;
 }
+
 void vacollect::clearverts()
 {
     table.fill(-1);
@@ -1398,7 +1398,6 @@ void vacollect::gencubeverts(const cube &c, const ivec &co, int size)
         }
     }
 }
-
 
 vtxarray *vacollect::newva(const ivec &o, int vsize)
 {
