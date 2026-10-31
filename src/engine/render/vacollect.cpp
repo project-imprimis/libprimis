@@ -1334,20 +1334,20 @@ void vacollect::gencubeverts(const cube &c, const ivec &co, int size)
         if(vismask&(1<<i) && (vis = visibletris(c, i, co, size)))
         {
             vec pos[Face_MaxVerts];
-            vertinfo *verts = nullptr;
+            vertinfo *genverts = nullptr;
             int numverts = c.ext ? c.ext->surfaces[i].numverts&Face_MaxVerts : 0,
                 convex   = 0;
             if(numverts)
             {
-                verts = c.ext->verts() + c.ext->surfaces[i].verts;
+                genverts = c.ext->verts() + c.ext->surfaces[i].verts;
                 vec vo(ivec(co).mask(~0xFFF));
                 for(int j = 0; j < numverts; ++j)
                 {
-                    pos[j] = vec(verts[j].getxyz()).mul(1.0f/8).add(vo);
+                    pos[j] = vec(genverts[j].getxyz()).mul(1.0f/8).add(vo);
                 }
                 if(!flataxisface(c, i))
                 {
-                    convex = faceconvexity(verts, numverts, size);
+                    convex = faceconvexity(genverts, numverts, size);
                 }
             }
             else
@@ -1388,11 +1388,11 @@ void vacollect::gencubeverts(const cube &c, const ivec &co, int size)
                 const surfaceinfo &surf = c.ext->surfaces[i];
                 if(!surf.numverts || surf.numverts&BlendLayer_Top)
                 {
-                    addcubeverts(vslot, i, pos, c.texture[i], verts, numverts, hastj, grassy, (c.material&Mat_Alpha)!=0, surf.numverts&BlendLayer_Blend);
+                    addcubeverts(vslot, i, pos, c.texture[i], genverts, numverts, hastj, grassy, (c.material&Mat_Alpha)!=0, surf.numverts&BlendLayer_Blend);
                 }
                 if(surf.numverts&BlendLayer_Bottom)
                 {
-                    addcubeverts(vslot, i, pos, 0, verts, numverts, hastj, 0, false, surf.numverts&BlendLayer_Top ? BlendLayer_Bottom : BlendLayer_Top);
+                    addcubeverts(vslot, i, pos, 0, genverts, numverts, hastj, 0, false, surf.numverts&BlendLayer_Top ? BlendLayer_Bottom : BlendLayer_Top);
                 }
             }
         }
