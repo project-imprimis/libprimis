@@ -39,8 +39,8 @@ class SortKey final
         uchar orient, layer, alpha;
 
         SortKey() {}
-        SortKey(ushort tex, uchar orient, uchar layer = BlendLayer_Top, uchar alpha = Alpha_None)
-         : tex(tex), orient(orient), layer(layer), alpha(alpha)
+        SortKey(ushort inittex, uchar initorient, uchar initlayer = BlendLayer_Top, uchar initalpha = Alpha_None)
+         : tex(inittex), orient(initorient), layer(initlayer), alpha(initalpha)
         {}
 
         bool operator==(const SortKey &o) const
