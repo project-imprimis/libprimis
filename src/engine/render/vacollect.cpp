@@ -89,21 +89,21 @@ struct std::hash<SortKey> final
     }
 };
 
-struct decalkey final
+struct DecalKey final
 {
     ushort tex, reuse;
 
-    decalkey() {}
-    decalkey(ushort inittex, ushort initreuse = 0)
+    DecalKey() {}
+    DecalKey(ushort inittex, ushort initreuse = 0)
      : tex(inittex), reuse(initreuse)
     {}
 
-    bool operator==(const decalkey &o) const
+    bool operator==(const DecalKey &o) const
     {
         return tex==o.tex && reuse==o.reuse;
     }
 
-    static bool sort(const decalkey &x, const decalkey &y)
+    static bool sort(const DecalKey &x, const DecalKey &y)
     {
         if(x.tex == y.tex)
         {
@@ -146,9 +146,9 @@ struct decalkey final
 };
 
 template<>
-struct std::hash<decalkey> final
+struct std::hash<DecalKey> final
 {
-    size_t operator()(const decalkey &k) const
+    size_t operator()(const DecalKey &k) const
     {
         return k.tex;
     }
@@ -358,9 +358,9 @@ class vacollect final
         int worldtris, skytris;
         std::vector<ushort> skyindices;
         std::unordered_map<SortKey, sortval> indices;
-        std::unordered_map<decalkey, sortval> decalindices;
+        std::unordered_map<DecalKey, sortval> decalindices;
         std::vector<SortKey> texs;
-        std::vector<decalkey> decaltexs;
+        std::vector<DecalKey> decaltexs;
         int decaltris;
         std::vector<octaentities *> entstack;
 
@@ -443,7 +443,7 @@ class vacollect final
          * @param buf the start of the memory area to copy values into
          */
         void genverts(uchar *buf);
-        void gendecal(const extentity &e, const DecalSlot &s, const decalkey &key);
+        void gendecal(const extentity &e, const DecalSlot &s, const DecalKey &key);
         void gendecals();
 
         /**
@@ -696,7 +696,7 @@ void vacollect::setupdata(vtxarray *va)
                *curbuf = edata;
         for(size_t i = 0; i < decaltexs.size(); i++)
         {
-            const decalkey &k = decaltexs[i];
+            const DecalKey &k = decaltexs[i];
             const sortval &t = decalindices[k];
             ElementSet &e = va->decalelems[i];
             e.texture = k.tex;
@@ -765,7 +765,7 @@ void vacollect::genverts(uchar *buf)
     }
 }
 
-void vacollect::gendecal(const extentity &e, const DecalSlot &s, const decalkey &key)
+void vacollect::gendecal(const extentity &e, const DecalSlot &s, const DecalKey &key)
 {
     matrix3 orient;
     orient.identity();
@@ -812,7 +812,7 @@ void vacollect::gendecal(const extentity &e, const DecalSlot &s, const decalkey 
         {
             continue;
         }
-        decalkey tkey(key);
+        DecalKey tkey(key);
         if(shouldreuseparams(s, lookupvslot(sk.tex, false)))
         {
             tkey.reuse = sk.tex;
@@ -930,7 +930,7 @@ void vacollect::gendecals()
             {
                 continue;
             }
-            const decalkey k(e.attr1);
+            const DecalKey k(e.attr1);
             gendecal(e, s, k);
         }
     }
