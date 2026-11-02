@@ -94,8 +94,8 @@ struct decalkey final
     ushort tex, reuse;
 
     decalkey() {}
-    decalkey(ushort tex, ushort reuse = 0)
-     : tex(tex), reuse(reuse)
+    decalkey(ushort inittex, ushort initreuse = 0)
+     : tex(inittex), reuse(initreuse)
     {}
 
     bool operator==(const decalkey &o) const
