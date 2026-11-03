@@ -1087,7 +1087,7 @@ std::vector<VSlot *> vslots;
 std::vector<Slot *> slots;
 static MatSlot materialslots[(MatFlag_Volume|MatFlag_Index)+1];
 Slot dummyslot;
-VSlot dummyvslot(&dummyslot);
+static VSlot dummyvslot(&dummyslot);
 static std::vector<DecalSlot *> decalslots;
 DecalSlot dummydecalslot;
 Slot *defslot = nullptr;
