@@ -1078,7 +1078,7 @@ Texture *textureload(const char *name, int clamp, bool mipit, bool msg)
 
 bool settexture(const char *name, int clamp)
 {
-    Texture *t = textureload(name, clamp, true, false);
+    const Texture *t = textureload(name, clamp, true, false);
     glBindTexture(GL_TEXTURE_2D, t->id);
     return t != notexture;
 }
