@@ -956,7 +956,7 @@ void vacollect::gendecals()
     std::sort(texs.begin(), texs.end(), SortKey::sort);
 }
 
-int vacollect::genmergedfaces(cube &c, const ivec &co, int size, int minlevel)
+int vacollect::genmergedfaces(cube &c, const ivec &co, int csize, int minlevel)
 {
     if(!c.ext || c.isempty())
     {
@@ -985,7 +985,7 @@ int vacollect::genmergedfaces(cube &c, const ivec &co, int size, int minlevel)
             mf.numverts = surf.numverts;
             mf.verts = c.ext->verts() + surf.verts;
             mf.tjoints = -1;
-            const int level = calcmergedsize(co, size, mf.verts, mf.numverts&Face_MaxVerts);
+            const int level = calcmergedsize(co, csize, mf.verts, mf.numverts&Face_MaxVerts);
             if(level > minlevel)
             {
                 maxlevel = std::max(maxlevel, level);
