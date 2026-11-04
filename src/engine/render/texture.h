@@ -38,9 +38,12 @@ extern GLenum texformat(int bpp);
 struct Slot;
 struct VSlot;
 
-// management of texture slots
-// each texture slot can have multiple texture frames, of which currently only the first is used
-// additional frames can be used for various shaders
+/**
+ * @brief Management of texture slots
+ *
+ * Each texture slot can have multiple texture frames, of which currently only the
+ * first is used; additional frames can be used for various shaders.
+ */
 
 struct Texture final
 {
