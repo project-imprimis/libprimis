@@ -40,8 +40,12 @@ extern const std::array<TexRotation, 8> texrotations =
     {  true,  true,  true }, // 7: flipped transpose
 }};
 
-//copies every other pixel into a destination buffer
-//sw,sh are source width/height
+/**
+ * @brief Copies every other pixel into a destination buffer
+ *
+ * @param sw source width in pixels
+ * @param sh source height in pixels
+ */
 template<int BPP>
 static void halvetexture(const uchar * RESTRICT src, uint sw, uint sh, uint stride, uchar * RESTRICT dst)
 {
