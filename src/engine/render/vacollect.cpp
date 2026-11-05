@@ -417,7 +417,7 @@ class vacollect final
         void finddecals(const vtxarray *va);
         void calcgeombb(const ivec &co, int vsize, ivec &bbmin, ivec &bbmax) const;
         void setva(cube &c, const ivec &co, int size, int csi);
-        void gencubeverts(const cube &c, const ivec &co, int size);
+        void gencubeverts(const cube &c, const ivec &co, int csize);
         void addmergedverts(int level, const ivec &o);
 
         /**
