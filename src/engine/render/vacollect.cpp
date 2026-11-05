@@ -461,7 +461,7 @@ class vacollect final
          * @return max merge level, or -1 if failed
          */
         int findmergedfaces(cube &c, const ivec &co, int csize, int csi, int minlevel);
-        int genmergedfaces(cube &c, const ivec &co, int size, int minlevel = -1);
+        int genmergedfaces(cube &c, const ivec &co, int csize, int minlevel = -1);
         void calctexgen(const VSlot &vslot, int orient, vec4<float> &sgen, vec4<float> &tgen);
 
         int addvert(const vertex &v);
