@@ -454,13 +454,13 @@ class vacollect final
          *
          * @param c the cube to query
          * @param co the cube origin (world vector)
-         * @param size the grid size
+         * @param csize the grid size
          * @param csi grid scale
          * @param minlevel level to stop recursively finding at
          *
          * @return max merge level, or -1 if failed
          */
-        int findmergedfaces(cube &c, const ivec &co, int size, int csi, int minlevel);
+        int findmergedfaces(cube &c, const ivec &co, int csize, int csi, int minlevel);
         int genmergedfaces(cube &c, const ivec &co, int size, int minlevel = -1);
         void calctexgen(const VSlot &vslot, int orient, vec4<float> &sgen, vec4<float> &tgen);
 
@@ -1019,7 +1019,7 @@ int vacollect::genmergedfaces(cube &c, const ivec &co, int csize, int minlevel)
     return maxlevel;
 }
 
-int vacollect::findmergedfaces(cube &c, const ivec &co, int size, int csi, int minlevel)
+int vacollect::findmergedfaces(cube &c, const ivec &co, int csize, int csi, int minlevel)
 {
     if(c.ext && c.ext->va && !(c.ext->va->hasmerges&Merge_Origin))
     {
@@ -1030,15 +1030,15 @@ int vacollect::findmergedfaces(cube &c, const ivec &co, int size, int csi, int m
         int maxlevel = -1;
         for(int i = 0; i < 8; ++i)
         {
-            const ivec o(i, co, size/2);
-            const int level = findmergedfaces((*c.children)[i], o, size/2, csi-1, minlevel);
+            const ivec o(i, co, csize/2);
+            const int level = findmergedfaces((*c.children)[i], o, csize/2, csi-1, minlevel);
             maxlevel = std::max(maxlevel, level);
         }
         return maxlevel;
     }
     else if(c.ext && c.merged)
     {
-        return genmergedfaces(c, co, size, minlevel);
+        return genmergedfaces(c, co, csize, minlevel);
     }
     else
     {
