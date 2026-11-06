@@ -416,7 +416,7 @@ class vacollect final
         void rendercube(cube &c, const ivec &co, int csize, int csi, int &maxlevel); // creates vertices and indices ready to be put into a va
         void finddecals(const vtxarray *va);
         void calcgeombb(const ivec &co, int vsize, ivec &bbmin, ivec &bbmax) const;
-        void setva(cube &c, const ivec &co, int size, int csi);
+        void setva(cube &c, const ivec &co, int sz, int csi);
         void gencubeverts(const cube &c, const ivec &co, int csize);
         void addmergedverts(int level, const ivec &o);
 
