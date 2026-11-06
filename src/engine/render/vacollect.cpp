@@ -412,7 +412,7 @@ class vacollect final
          * @param texture index for the grass texture to use
          */
         void addgrasstri(int face, const vertex *verts, int numv, ushort texture);
-        vtxarray *newva(const ivec &o, int size);
+        vtxarray *newva(const ivec &o, int vsize);
         void rendercube(cube &c, const ivec &co, int csize, int csi, int &maxlevel); // creates vertices and indices ready to be put into a va
         void finddecals(const vtxarray *va);
         void calcgeombb(const ivec &co, int vsize, ivec &bbmin, ivec &bbmax) const;
