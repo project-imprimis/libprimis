@@ -343,7 +343,7 @@ class vacollect final
 {
 
     public:
-        int updateva(std::array<cube, 8> &c, const ivec &co, int size, int csi);
+        int updateva(std::array<cube, 8> &c, const ivec &co, int vasize, int csi);
         vacollect();
 
     private:
