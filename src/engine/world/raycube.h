@@ -13,6 +13,8 @@ extern float rayent(const vec &o, const vec &ray, float radius, int mode, int si
  * @param floor return floor collision vector (== hitsurface)
  * @param mode raytracing mode (see consts.h)
  * @param radius near collision radius
+ *
+ * @return distance to floor
  */
 extern float rayfloor  (const vec &o, vec &floor, int mode = 0, float radius = 0);
 
