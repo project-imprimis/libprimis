@@ -781,25 +781,25 @@ void vacollect::gendecal(const extentity &e, const DecalSlot &s, const DecalKey 
     {
         orient.rotate_around_y(sincosmod360(-e.attr4));
     }
-    vec size(std::max(static_cast<float>(e.attr5), 1.0f));
-    size.y *= s.depth;
+    vec entsize(std::max(static_cast<float>(e.attr5), 1.0f));
+    entsize.y *= s.depth;
     if(!s.sts.empty())
     {
         Texture *t = s.sts[0].t;
         if(t->xs < t->ys)
         {
-            size.x *= t->xs / static_cast<float>(t->ys);
+            entsize.x *= t->xs / static_cast<float>(t->ys);
         }
         else if(t->xs > t->ys)
         {
-            size.z *= t->ys / static_cast<float>(t->xs);
+            entsize.z *= t->ys / static_cast<float>(t->xs);
         }
     }
-    vec center = orient.transform(vec(0, size.y*0.5f, 0)).add(e.o),
-        radius = orient.abstransform(vec(size).mul(0.5f)),
+    vec center = orient.transform(vec(0, entsize.y*0.5f, 0)).add(e.o),
+        radius = orient.abstransform(vec(entsize).mul(0.5f)),
         bbmin = vec(center).sub(radius),
         bbmax = vec(center).add(radius),
-        clipoffset = orient.transposedtransform(center).msub(size, 0.5f);
+        clipoffset = orient.transposedtransform(center).msub(entsize, 0.5f);
     for(size_t i = 0; i < texs.size(); i++)
     {
         const SortKey &sk = texs[i];
@@ -843,17 +843,17 @@ void vacollect::gendecal(const extentity &e, const DecalSlot &s, const DecalKey 
             p1[0] = v0;
             p1[1] = v1;
             p1[2] = v2;
-            int nump = polyclip(p1.data(), 3, orient.b, clipoffset.y, clipoffset.y + size.y, p2.data());
+            int nump = polyclip(p1.data(), 3, orient.b, clipoffset.y, clipoffset.y + entsize.y, p2.data());
             if(nump < 3)
             {
                 continue;
             }
-            nump = polyclip(p2.data(), nump, orient.a, clipoffset.x, clipoffset.x + size.x, p1.data());
+            nump = polyclip(p2.data(), nump, orient.a, clipoffset.x, clipoffset.x + entsize.x, p1.data());
             if(nump < 3)
             {
                 continue;
             }
-            nump = polyclip(p1.data(), nump, orient.c, clipoffset.z, clipoffset.z + size.z, p2.data());
+            nump = polyclip(p1.data(), nump, orient.c, clipoffset.z, clipoffset.z + entsize.z, p2.data());
             if(nump < 3)
             {
                 continue;
@@ -883,7 +883,7 @@ void vacollect::gendecal(const extentity &e, const DecalSlot &s, const DecalKey 
                       b0 = 1 - b1 - b2;
                 v.norm.lerp(n0, n1, n2, b0, b1, b2);
                 v.norm.w = static_cast<uchar>(127.5f - 127.5f*(f0*b0 + f1*b1 + f2*b2));
-                vec tc = orient.transposedtransform(vec(center).sub(v.pos)).div(size).add(0.5f);
+                vec tc = orient.transposedtransform(vec(center).sub(v.pos)).div(entsize).add(0.5f);
                 v.tc = vec(tc.x, tc.z, s.fade ? tc.y * s.depth / s.fade : 1.0f);
                 v.tangent.lerp(x0, x1, x2, b0, b1, b2);
                 idx[k] = addvert(v);
