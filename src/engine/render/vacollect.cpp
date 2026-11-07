@@ -172,18 +172,18 @@ static std::unordered_map<GLuint, vboinfo> vbos;
 static VARFN(vbosize, maxvbosize, 0, 1<<14, 1<<16, rootworld.allchanged());
 
 //vbo (vertex buffer object) enum is local to this file
-enum
+enum VertexBufferObject
 {
-    VBO_VBuf = 0,
-    VBO_EBuf,
-    VBO_SkyBuf,
-    VBO_DecalBuf,
-    VBO_NumVBOs
+    VBuf = 0,
+    EBuf,
+    SkyBuf,
+    DecalBuf,
+    NumVBOs
 };
 
-static std::vector<uchar> vbodata[VBO_NumVBOs];
-static std::vector<vtxarray *> vbovas[VBO_NumVBOs];
-static std::array<int, VBO_NumVBOs> vbosize;
+static std::vector<uchar> vbodata[VertexBufferObject::NumVBOs];
+static std::vector<vtxarray *> vbovas[VertexBufferObject::NumVBOs];
+static std::array<int, VertexBufferObject::NumVBOs> vbosize;
 
 void destroyvbo(GLuint vbo)
 {
@@ -217,7 +217,7 @@ static void genvbo(int type, std::vector<uchar> &buf, std::vector<vtxarray *> &v
 
     GLuint vbo;
     glGenBuffers(1, &vbo);
-    const GLenum target = type==VBO_VBuf ? GL_ARRAY_BUFFER : GL_ELEMENT_ARRAY_BUFFER;
+    const GLenum target = type==VertexBufferObject::VBuf ? GL_ARRAY_BUFFER : GL_ELEMENT_ARRAY_BUFFER;
     glBindBuffer(target, vbo);
     glBufferData(target, buf.size(), buf.data(), GL_STATIC_DRAW);
     glBindBuffer(target, 0);
@@ -231,25 +231,25 @@ static void genvbo(int type, std::vector<uchar> &buf, std::vector<vtxarray *> &v
     {
         switch(type)
         {
-            case VBO_VBuf:
+            case VertexBufferObject::VBuf:
             {
                 va->vbuf = vbo;
                 va->vdata = reinterpret_cast<vertex *>(vbi.data);
                 break;
             }
-            case VBO_EBuf:
+            case VertexBufferObject::EBuf:
             {
                 va->ebuf = vbo;
                 va->edata = reinterpret_cast<ushort *>(vbi.data);
                 break;
             }
-            case VBO_SkyBuf:
+            case VertexBufferObject::SkyBuf:
             {
                 va->skybuf = vbo;
                 va->skydata = reinterpret_cast<ushort *>(vbi.data);
                 break;
             }
-            case VBO_DecalBuf:
+            case VertexBufferObject::DecalBuf:
             {
                 va->decalbuf = vbo;
                 va->decaldata = reinterpret_cast<ushort *>(vbi.data);
@@ -273,7 +273,7 @@ static void flushvbo(int type = -1)
 {
     if(type < 0)
     {
-        for(int i = 0; i < VBO_NumVBOs; ++i)
+        for(int i = 0; i < VertexBufferObject::NumVBOs; ++i)
         {
             flushvbo(i);
         }
@@ -296,22 +296,22 @@ static uchar *addvbo(vtxarray *va, int type, int numelems, int elemsize)
 {
     switch(type)
     {
-        case VBO_VBuf:
+        case VertexBufferObject::VBuf:
         {
             va->voffset = vbosize[type];
             break;
         }
-        case VBO_EBuf:
+        case VertexBufferObject::EBuf:
         {
             va->eoffset = vbosize[type];
             break;
         }
-        case VBO_SkyBuf:
+        case VertexBufferObject::SkyBuf:
         {
             va->skyoffset = vbosize[type];
             break;
         }
-        case VBO_DecalBuf:
+        case VertexBufferObject::DecalBuf:
         {
             va->decaloffset = vbosize[type];
             break;
@@ -545,14 +545,14 @@ void vacollect::setupdata(vtxarray *va)
     va->voffset = 0;
     if(va->verts)
     {
-        if(vbosize[VBO_VBuf] + static_cast<int>(verts.size()) > maxvbosize ||
-           vbosize[VBO_EBuf] + worldtris > USHRT_MAX ||
-           vbosize[VBO_SkyBuf] + skytris > USHRT_MAX ||
-           vbosize[VBO_DecalBuf] + decaltris > USHRT_MAX)
+        if(vbosize[VertexBufferObject::VBuf] + static_cast<int>(verts.size()) > maxvbosize ||
+           vbosize[VertexBufferObject::EBuf] + worldtris > USHRT_MAX ||
+           vbosize[VertexBufferObject::SkyBuf] + skytris > USHRT_MAX ||
+           vbosize[VertexBufferObject::DecalBuf] + decaltris > USHRT_MAX)
         {
             flushvbo();
         }
-        uchar *vdata = addvbo(va, VBO_VBuf, va->verts, sizeof(vertex));
+        uchar *vdata = addvbo(va, VertexBufferObject::VBuf, va->verts, sizeof(vertex));
         genverts(vdata);
         va->minvert += va->voffset;
         va->maxvert += va->voffset;
@@ -592,7 +592,7 @@ void vacollect::setupdata(vtxarray *va)
     va->sky = skyindices.size();
     if(va->sky)
     {
-        ushort *skydata = reinterpret_cast<ushort *>(addvbo(va, VBO_SkyBuf, va->sky, sizeof(ushort)));
+        ushort *skydata = reinterpret_cast<ushort *>(addvbo(va, VertexBufferObject::SkyBuf, va->sky, sizeof(ushort)));
         std::memcpy(skydata, skyindices.data(), va->sky*sizeof(ushort));
         if(va->voffset)
         {
@@ -617,7 +617,7 @@ void vacollect::setupdata(vtxarray *va)
     if(va->texs)
     {
         va->texelems = new ElementSet[va->texs];
-        ushort *edata = reinterpret_cast<ushort *>(addvbo(va, VBO_EBuf, worldtris, sizeof(ushort))),
+        ushort *edata = reinterpret_cast<ushort *>(addvbo(va, VertexBufferObject::EBuf, worldtris, sizeof(ushort))),
                *curbuf = edata;
         for(size_t i = 0; i < texs.size(); i++)
         {
@@ -692,7 +692,7 @@ void vacollect::setupdata(vtxarray *va)
     if(va->decaltexs)
     {
         va->decalelems = new ElementSet[va->decaltexs];
-        ushort *edata = reinterpret_cast<ushort *>(addvbo(va, VBO_DecalBuf, decaltris, sizeof(ushort))),
+        ushort *edata = reinterpret_cast<ushort *>(addvbo(va, VertexBufferObject::DecalBuf, decaltris, sizeof(ushort))),
                *curbuf = edata;
         for(size_t i = 0; i < decaltexs.size(); i++)
         {
