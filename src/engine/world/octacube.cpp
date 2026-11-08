@@ -525,23 +525,23 @@ bool cube::poly::mergepolys(std::unordered_set<plink> &links, std::deque<const p
     int prev = numverts-1;
     for(int j = 0; j < numverts; ++j)
     {
-        pedge e(verts[prev], verts[j]);
-        int order = e.from.x > e.to.x || (e.from.x == e.to.x && e.from.y > e.to.y) ? 1 : 0;
+        pedge edge(verts[prev], verts[j]);
+        int order = edge.from.x > edge.to.x || (edge.from.x == edge.to.x && edge.from.y > edge.to.y) ? 1 : 0;
         if(order)
         {
-            std::swap(e.from, e.to);
+            std::swap(edge.from, edge.to);
         }
 
         plink l;
-        std::unordered_set<plink>::iterator itr = links.find(e); //search for a plink that looks like the pedge we have
+        std::unordered_set<plink>::iterator itr = links.find(edge); //search for a plink that looks like the pedge we have
         if(itr != links.end())
         {
             l = *itr;
-            links.erase(e); // we will place an updated verson of this immutable object at the end
+            links.erase(edge); // we will place an updated verson of this immutable object at the end
         }
         else
         {
-            l = e; //even though we searched find(e), l and e are NOT the same because they are of different types (l is derived)
+            l = edge; //even though we searched find(e), l and e are NOT the same because they are of different types (l is derived)
         }
         bool shouldqueue = l.polys[order] < 0 && l.polys[order^1] >= 0;
         l.polys[order] = owner;
