@@ -222,12 +222,12 @@ class HeightMap final
             return 0x0f0f0f0f & ((dc ? c->faces[dim] : 0x88888888 - c->faces[dim]) >> fs);
         }
 
-        void pushside(cube &c, int d, int x, int y, int z) const
+        void pushside(cube &c, int dim, int x, int y, int z) const
         {
             ivec a;
-            getcubevector(c, d, x, y, z, a);
-            a[R[d]] = 8 - a[R[d]];
-            setcubevector(c, d, x, y, z, a);
+            getcubevector(c, dim, x, y, z, a);
+            a[R[dim]] = 8 - a[R[dim]];
+            setcubevector(c, dim, x, y, z, a);
         }
 
         void addpoint(int x, int y, int z, int v)
