@@ -217,9 +217,9 @@ class HeightMap final
             return c;
         }
 
-        uint getface(const cube *c, int d) const
+        uint getface(const cube *c, int dim) const
         {
-            return  0x0f0f0f0f & ((dc ? c->faces[d] : 0x88888888 - c->faces[d]) >> fs);
+            return 0x0f0f0f0f & ((dc ? c->faces[dim] : 0x88888888 - c->faces[dim]) >> fs);
         }
 
         void pushside(cube &c, int d, int x, int y, int z) const
