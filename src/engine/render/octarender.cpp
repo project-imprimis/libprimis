@@ -401,18 +401,22 @@ void reduceslope(ivec &n)
 {
     int mindim = -1,
         minval = 64;
-    for(int i = 0; i < 3; ++i)
+    for(int i = 0; i < 3; ++i) //each dim
     {
-        if(n[i])
+        if(n[i]) //do not iterate over null operations
         {
-            int val = std::abs(n[i]);
+            int val = std::abs(n[i]); //magnitude of slope modification
             if(mindim < 0 || val < minval)
             {
-                mindim = i;
-                minval = val;
+                mindim = i; //set this as the smallest dimension
+                minval = val; //set this dimension's value as the smallest value
             }
         }
     }
+    //if the row and column values at the smallest dimension found above is not divisible by the minval,
+    // divide by the minval
+    // R = row
+    // C = column
     if(!(n[R[mindim]]%minval) && !(n[C[mindim]]%minval))
     {
         n.div(minval);
