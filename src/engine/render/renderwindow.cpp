@@ -56,7 +56,13 @@ bool inbetweenframes = false, //used in iengine.h
 /**
  * @brief helper function for main menu rendering routines
  *
- * @return w and h if both are above 1024x768
+ * This preserves the aspect ratio of the input parameters. Scales up w/h uniformly
+ * until w = 1024 or h = 768, whichever is lower
+ *
+ * @param w input width
+ * @param h input height
+ *
+ * @return w and h unchanged if both are above 1024x768
  * @return w and h multiplied by the factor by which the smallest dimension is smaller than 1024x768
  */
 static void getbackgroundres(int &w, int &h)
