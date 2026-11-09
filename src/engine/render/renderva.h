@@ -98,6 +98,15 @@ extern vtxarray *visibleva;
 extern void renderrefractmask();
 extern void renderalphageom(int side);
 extern void rendermapmodels();
+
+/**
+ * @brief Draws outlines of the world geometry.
+ *
+ * The color of this outline is determined by the outlinecolor var. This is
+ * distinct from wireframe rendering; the surfaces are still drawn. This is mostly
+ * useful for edit mode.
+ *
+ */
 extern void renderoutline();
 extern bool renderexplicitsky(bool outline = false);
 extern bvec outlinecolor;
