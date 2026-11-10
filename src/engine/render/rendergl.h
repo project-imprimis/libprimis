@@ -33,14 +33,14 @@ extern physent *camera1;                // special ent that acts as camera, same
 /**
  * @brief Returns the width of the screen.
  *
- * @return screen width
+ * @return screen width in pixels
  */
 extern int hudw();
 
 /**
  * @brief Returns the height of the screen.
  *
- * @return screen height
+ * @return screen height in pixels
  */
 extern int hudh();
 
