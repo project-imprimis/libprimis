@@ -109,7 +109,7 @@ extern void rendermapmodels();
  */
 extern void renderoutline();
 extern bool renderexplicitsky(bool outline = false);
-extern bvec outlinecolor;
+extern bvec outlinecolor; /// color of the edge lines when outline mode is enabled
 
 extern int deferquery;
 extern void startbb(bool mask = true);
