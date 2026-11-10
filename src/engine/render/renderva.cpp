@@ -92,6 +92,8 @@ namespace
      *
      * @param va the vertex array to query
      * @param p the location to query the distance from
+     *
+     * @return distance to the specified vertex array, in cube units
      */
     float vadist(const vtxarray &va, const vec &p)
     {
