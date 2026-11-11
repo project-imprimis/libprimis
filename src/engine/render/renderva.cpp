@@ -3630,21 +3630,21 @@ void vtxarray::findrsmshadowvas(std::array<vtxarray *, vasortsize> &vasort)
 
 void vtxarray::findcsmshadowvas(std::array<vtxarray *, vasortsize> &vasort)
 {
-    ivec bbmin, bbmax;
+    ivec csmbbmin, csmbbmax;
     if(children.size() || mapmodels.size())
     {
-        bbmin = bbmin;
-        bbmax = bbmax;
+        csmbbmin = bbmin;
+        csmbbmax = bbmax;
     }
     else
     {
-        bbmin = geommin;
-        bbmax = geommax;
+        csmbbmin = geommin;
+        csmbbmax = geommax;
     }
-    shadowmask = csm.calcbbsplits(bbmin, bbmax);
+    shadowmask = csm.calcbbsplits(csmbbmin, csmbbmax);
     if(shadowmask)
     {
-        float dist = shadowdir.project_bb(bbmin, bbmax) - shadowbias;
+        float dist = shadowdir.project_bb(csmbbmin, csmbbmax) - shadowbias;
         addshadowva(this, dist, vasort);
         for(vtxarray *child : children)
         {
