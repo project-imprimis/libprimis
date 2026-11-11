@@ -47,7 +47,18 @@ namespace
 
     VARFN(timer, usetimers, 0, 0, 1, cleanuptimers()); //toggles logging timer information & rendering it
 
-    timer *findtimer(const char *name, bool gpu) //also creates a new timer if none found
+    /**
+     * @brief Locates a timer in the timers vector.
+     *
+     * Creates a new timer if no such timer exists in timers. Also adds the index
+     * of the created timer to timerorder.
+     *
+     * @param name the name of the timer to locate
+     * @param whether the timer is for gpu time (true) or cpu (false)
+     *
+     * @return pointer to a timer corresponding to the name/type
+     */
+    timer *findtimer(const char *name, bool gpu)
     {
         for(size_t i = 0; i < timers.size(); i++)
         {
