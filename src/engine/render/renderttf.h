@@ -99,6 +99,8 @@ class TTFRenderer final
          * @param message string to draw
          * @param col color of text to draw
          * @param wrap number of pixels before the text should wrap to more lines
+         *
+         * @return handle to the buffer with the drawn text
          */
         TTFSurface renderttfgl(const char* message, SDL_Color col, uint wrap = 0) const;
 
