@@ -2810,7 +2810,7 @@ void GBuffer::rendergeom()
 {
     bool doOQ = oqfrags && oqgeom && !drawtex,
          multipassing = false;
-    RenderState cur;
+    RenderState curstate;
 
     if(doOQ)
     {
@@ -2838,15 +2838,15 @@ void GBuffer::rendergeom()
                     {
                         if(va->query)
                         {
-                            if(cur.vattribs)
+                            if(curstate.vattribs)
                             {
-                                cur.disablevattribs(false);
+                                curstate.disablevattribs(false);
                             }
-                            if(cur.vbuf)
+                            if(curstate.vbuf)
                             {
-                                cur.disablevbuf();
+                                curstate.disablevbuf();
                             }
-                            renderquery(cur, *va->query, *va);
+                            renderquery(curstate, *va->query, *va);
                         }
                         continue;
                     }
@@ -2860,42 +2860,42 @@ void GBuffer::rendergeom()
                         continue;
                     }
                 }
-                renderva(cur, *va, RenderPass_Z, true);
+                renderva(curstate, *va, RenderPass_Z, true);
             }
         }
 
-        if(cur.vquery)
+        if(curstate.vquery)
         {
-            cur.disablevquery();
+            curstate.disablevquery();
         }
-        if(cur.vattribs)
+        if(curstate.vattribs)
         {
-            cur.disablevattribs(false);
+            curstate.disablevattribs(false);
         }
-        if(cur.vbuf)
+        if(curstate.vbuf)
         {
-            cur.disablevbuf();
+            curstate.disablevbuf();
         }
         glFlush();
-        if(cur.colormask)
+        if(curstate.colormask)
         {
-            cur.colormask = false;
+            curstate.colormask = false;
             glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
         }
-        if(cur.depthmask)
+        if(curstate.depthmask)
         {
-            cur.depthmask = false;
+            curstate.depthmask = false;
             glDepthMask(GL_FALSE);
         }
         workinoq();
-        if(!cur.colormask)
+        if(!curstate.colormask)
         {
-            cur.colormask = true;
+            curstate.colormask = true;
             glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
         }
-        if(!cur.depthmask)
+        if(!curstate.depthmask)
         {
-            cur.depthmask = true;
+            curstate.depthmask = true;
             glDepthMask(GL_TRUE);
         }
         if(!multipassing)
@@ -2903,19 +2903,19 @@ void GBuffer::rendergeom()
             multipassing = true;
             glDepthFunc(GL_LEQUAL);
         }
-        cur.invalidatetexgenorient();
+        curstate.invalidatetexgenorient();
         setupgeom();
         resetbatches();
         for(const vtxarray *va = visibleva; va; va = va->next)
         {
             if(va->texs && va->occluded < Occlude_Geom)
             {
-                renderva(cur, *va, RenderPass_GBuffer);
+                renderva(curstate, *va, RenderPass_GBuffer);
             }
         }
         if(geombatches.size())
         {
-            cur.renderbatches(RenderPass_GBuffer);
+            curstate.renderbatches(RenderPass_GBuffer);
             glFlush();
         }
         for(vtxarray *va = visibleva; va; va = va->next)
@@ -2936,12 +2936,12 @@ void GBuffer::rendergeom()
                     }
                 }
 
-                renderva(cur, *va, RenderPass_GBuffer);
+                renderva(curstate, *va, RenderPass_GBuffer);
             }
         }
         if(geombatches.size())
         {
-            cur.renderbatches(RenderPass_GBuffer);
+            curstate.renderbatches(RenderPass_GBuffer);
         }
     }
     else
@@ -2958,41 +2958,41 @@ void GBuffer::rendergeom()
                 {
                     continue;
                 }
-                renderva(cur, *va, RenderPass_GBuffer);
+                renderva(curstate, *va, RenderPass_GBuffer);
             }
         }
         if(geombatches.size())
         {
-            cur.renderbatches(RenderPass_GBuffer);
+            curstate.renderbatches(RenderPass_GBuffer);
         }
     }
     if(multipassing)
     {
         glDepthFunc(GL_LESS);
     }
-    cur.cleanupgeom();
+    curstate.cleanupgeom();
     if(!doOQ)
     {
         glFlush();
-        if(cur.colormask)
+        if(curstate.colormask)
         {
-            cur.colormask = false;
+            curstate.colormask = false;
             glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
         }
-        if(cur.depthmask)
+        if(curstate.depthmask)
         {
-            cur.depthmask = false;
+            curstate.depthmask = false;
             glDepthMask(GL_FALSE);
         }
         workinoq();
-        if(!cur.colormask)
+        if(!curstate.colormask)
         {
-            cur.colormask = true;
+            curstate.colormask = true;
             glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
         }
-        if(!cur.depthmask)
+        if(!curstate.depthmask)
         {
-            cur.depthmask = true;
+            curstate.depthmask = true;
             glDepthMask(GL_TRUE);
         }
     }
