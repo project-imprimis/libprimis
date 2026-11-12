@@ -1301,8 +1301,8 @@ namespace
         const vtxarray &va;
         int next, batch;
 
-        DecalBatch(const ElementSet &es, int offset, const vtxarray &va)
-          : es(es), slot(lookupdecalslot(es.texture)), offset(offset), va(va),
+        DecalBatch(const ElementSet &inites, int initoffset, const vtxarray &initva)
+          : es(inites), slot(lookupdecalslot(es.texture)), offset(initoffset), va(initva),
             next(-1), batch(-1)
         {}
 
