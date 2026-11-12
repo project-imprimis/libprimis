@@ -1563,26 +1563,26 @@ namespace
 
     void decalrenderer::changeshader(int pass, const DecalBatch &b)
     {
-        DecalSlot &slot = b.slot;
+        DecalSlot &dslot = b.slot;
         if(b.es.reuse)
         {
             VSlot &reuse = lookupvslot(b.es.reuse);
             if(pass)
             {
-                slot.shader->setvariant(0, 0, slot, reuse);
+                dslot.shader->setvariant(0, 0, dslot, reuse);
             }
             else
             {
-                slot.shader->set(slot, reuse);
+                dslot.shader->set(dslot, reuse);
             }
         }
         else if(pass)
         {
-            slot.shader->setvariantandslot(0, 0);
+            dslot.shader->setvariantandslot(0, 0);
         }
         else
         {
-            slot.shader->setslot();
+            dslot.shader->setslot();
         }
         globals = GlobalShaderParamState::nextversion;
     }
