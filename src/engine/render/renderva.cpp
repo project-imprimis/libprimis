@@ -992,30 +992,30 @@ namespace
 
     void RenderState::changeshader(int pass, const geombatch &b)
     {
-        VSlot &vslot = b.vslot;
-        Slot &slot = *vslot.slot;
+        VSlot &batchvslot = b.vslot;
+        Slot &slot = *batchvslot.slot;
         if(pass == RenderPass_ReflectiveShadowMap)
         {
             if(b.es.attrs.layer&BlendLayer_Bottom)
             {
-                rsmworldshader->setvariant(0, 0, slot, vslot);
+                rsmworldshader->setvariant(0, 0, slot, batchvslot);
             }
             else
             {
-                rsmworldshader->set(slot, vslot);
+                rsmworldshader->set(slot, batchvslot);
             }
         }
         else if(alphaing)
         {
-            slot.shader->setvariant(alphaing > 1 && vslot.refractscale > 0 ? 1 : 0, 1, slot, vslot);
+            slot.shader->setvariant(alphaing > 1 && batchvslot.refractscale > 0 ? 1 : 0, 1, slot, batchvslot);
         }
         else if(b.es.attrs.layer&BlendLayer_Bottom)
         {
-            slot.shader->setvariant(0, 0, slot, vslot);
+            slot.shader->setvariant(0, 0, slot, batchvslot);
         }
         else
         {
-            slot.shader->set(slot, vslot);
+            slot.shader->set(slot, batchvslot);
         }
         globals = GlobalShaderParamState::nextversion;
     }
