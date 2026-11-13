@@ -3012,7 +3012,7 @@ void renderdecals()
     {
         return;
     }
-    decalrenderer cur;
+    decalrenderer current;
 
     setupdecals();
     resetdecalbatches();
@@ -3028,13 +3028,13 @@ void renderdecals()
                 mergedecals(*va);
                 if(!batchdecals && decalbatches.size())
                 {
-                    cur.renderdecalbatches(0);
+                    current.renderdecalbatches(0);
                 }
             }
         }
         if(decalbatches.size())
         {
-            cur.renderdecalbatches(0);
+            current.renderdecalbatches(0);
         }
         if(usepacknorm())
         {
@@ -3046,7 +3046,7 @@ void renderdecals()
             glBlendFunc(GL_SRC1_ALPHA, GL_ONE_MINUS_SRC1_ALPHA);
         }
         maskgbuffer("n");
-        cur.vbuf = 0;
+        current.vbuf = 0;
         for(const vtxarray *va = decalva; va; va = va->next)
         {
             if(va->decaltris && va->occluded < Occlude_BB)
@@ -3054,13 +3054,13 @@ void renderdecals()
                 mergedecals(*va);
                 if(!batchdecals && decalbatches.size())
                 {
-                    cur.renderdecalbatches(1);
+                    current.renderdecalbatches(1);
                 }
             }
         }
         if(decalbatches.size())
         {
-            cur.renderdecalbatches(1);
+            current.renderdecalbatches(1);
         }
     }
     else
@@ -3075,13 +3075,13 @@ void renderdecals()
                 mergedecals(*va);
                 if(!batchdecals && decalbatches.size())
                 {
-                    cur.renderdecalbatches(0);
+                    current.renderdecalbatches(0);
                 }
             }
         }
         if(decalbatches.size())
         {
-            cur.renderdecalbatches(0);
+            current.renderdecalbatches(0);
         }
     }
     cleanupdecals();
