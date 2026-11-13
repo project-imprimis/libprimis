@@ -3399,15 +3399,15 @@ static void findshadowvas(std::vector<vtxarray *> &vas, std::array<vtxarray *, v
 
 void renderrsmgeom(bool dyntex)
 {
-    RenderState cur;
+    RenderState current;
     if(!dyntex)
     {
-        cur.cleartexgenmillis();
+        current.cleartexgenmillis();
     }
     setupgeom();
     if(skyshadow)
     {
-        cur.enablevattribs(false);
+        current.enablevattribs(false);
         SETSHADER(rsmsky);
         vtxarray *prev = nullptr;
         for(vtxarray *va = shadowva; va; va = va->rnext)
@@ -3426,9 +3426,9 @@ void renderrsmgeom(bool dyntex)
                 prev = va;
             }
         }
-        if(cur.vattribs)
+        if(current.vattribs)
         {
-            cur.disablevattribs(false);
+            current.disablevattribs(false);
         }
     }
     resetbatches();
@@ -3436,14 +3436,14 @@ void renderrsmgeom(bool dyntex)
     {
         if(va->texs)
         {
-            renderva(cur, *va, RenderPass_ReflectiveShadowMap);
+            renderva(current, *va, RenderPass_ReflectiveShadowMap);
         }
     }
     if(geombatches.size())
     {
-        cur.renderbatches(RenderPass_ReflectiveShadowMap);
+        current.renderbatches(RenderPass_ReflectiveShadowMap);
     }
-    cur.cleanupgeom();
+    current.cleanupgeom();
 }
 
 void dynamicshadowvabounds(int mask, vec &bbmin, vec &bbmax)
