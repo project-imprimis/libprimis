@@ -490,8 +490,8 @@ namespace
         const vtxarray * const va;
         int next, batch;
 
-        geombatch(const ElementSet &es, int offset, const vtxarray *va)
-          : es(es), vslot(lookupvslot(es.texture)), offset(offset), va(va),
+        geombatch(const ElementSet &inites, int initoffset, const vtxarray *initva)
+          : es(inites), vslot(lookupvslot(es.texture)), offset(initoffset), va(initva),
             next(-1), batch(-1)
         {}
 
