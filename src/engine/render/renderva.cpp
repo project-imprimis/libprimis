@@ -914,11 +914,11 @@ namespace
             {
                 refractscale = newvslot.refractscale;
                 refractcolor = newvslot.refractcolor;
-                float refractscale = 0.5f/ldrscale*(1-alpha);
+                float newrefractscale = 0.5f/ldrscale*(1-alpha);
                 GLOBALPARAMF(refractparams,
-                             newvslot.refractcolor.x*refractscale,
-                             newvslot.refractcolor.y*refractscale,
-                             newvslot.refractcolor.z*refractscale,
+                             newvslot.refractcolor.x*newrefractscale,
+                             newvslot.refractcolor.y*newrefractscale,
+                             newvslot.refractcolor.z*newrefractscale,
                              newvslot.refractscale*viewh);
             }
         }
