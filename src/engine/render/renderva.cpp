@@ -2769,9 +2769,9 @@ void renderalphageom(int side)
 {
     resetbatches();
 
-    RenderState cur;
-    cur.alphaing = side;
-    cur.invalidatealphascale();
+    RenderState current;
+    current.alphaing = side;
+    current.invalidatealphascale();
 
     setupgeom();
 
@@ -2779,11 +2779,11 @@ void renderalphageom(int side)
     {
         for(const vtxarray *i : alphavas)
         {
-            renderva(cur, *i, RenderPass_GBuffer);
+            renderva(current, *i, RenderPass_GBuffer);
         }
         if(geombatches.size())
         {
-            cur.renderbatches(RenderPass_GBuffer);
+            current.renderbatches(RenderPass_GBuffer);
         }
     }
     else
@@ -2793,17 +2793,17 @@ void renderalphageom(int side)
         {
             if(i->alphabacktris)
             {
-                renderva(cur, *i, RenderPass_GBuffer);
+                renderva(current, *i, RenderPass_GBuffer);
             }
         }
         if(geombatches.size())
         {
-            cur.renderbatches(RenderPass_GBuffer);
+            current.renderbatches(RenderPass_GBuffer);
         }
         glCullFace(GL_BACK);
     }
 
-    cur.cleanupgeom();
+    current.cleanupgeom();
 }
 
 void GBuffer::rendergeom()
