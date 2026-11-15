@@ -1331,7 +1331,7 @@ vec minimapcenter(0, 0, 0),
     minimapradius(0, 0, 0),
     minimapscale(0, 0, 0);
 
-float calcfrustumboundsphere(float nearplane, float farplane,  const vec &pos, const vec &view, vec &center)
+float calcfrustumboundsphere(float nearplane, float farplane, const vec &pos, const vec &viewdir, vec &center)
 {
     if(drawtex == Draw_TexMinimap)
     {
@@ -1344,12 +1344,12 @@ float calcfrustumboundsphere(float nearplane, float farplane,  const vec &pos, c
           cdist = ((nearplane + farplane)/2)*(1 + width*width + height*height);
     if(cdist <= farplane)
     {
-        center = vec(view).mul(cdist).add(pos);
+        center = vec(viewdir).mul(cdist).add(pos);
         return vec(width*nearplane, height*nearplane, cdist-nearplane).magnitude();
     }
     else
     {
-        center = vec(view).mul(farplane).add(pos);
+        center = vec(viewdir).mul(farplane).add(pos);
         return vec(width*farplane, height*farplane, 0).magnitude();
     }
 }
