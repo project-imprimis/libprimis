@@ -1327,9 +1327,9 @@ int drawtex = 0;
 /* =========================== minimap functionality ======================== */
 
 static GLuint minimaptex = 0;
-vec minimapcenter(0, 0, 0),
-    minimapradius(0, 0, 0),
-    minimapscale(0, 0, 0);
+vec minimapcenter(0, 0, 0), //used in iengine
+    minimapradius(0, 0, 0), //used in iengine
+    minimapscale(0, 0, 0); //used in iengine
 
 float calcfrustumboundsphere(float nearplane, float farplane, const vec &pos, const vec &viewdir, vec &center)
 {
