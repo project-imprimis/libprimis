@@ -93,6 +93,21 @@ extern void screenquad(float sw, float sh, float sw2, float sh2);
 extern void screenquadoffset(float x, float y, float w, float h);
 extern void hudquad(float x, float y, float w, float h, float tx = 0, float ty = 0, float tw = 1, float th = 1);
 extern void debugquad(float x, float y, float w, float h, float tx = 0, float ty = 0, float tw = 1, float th = 1);
+
+/**
+ * @brief Returns position and radius of the bounding sphere encircling the view frustum.
+ *
+ * If the drawtex is set to the minimap texture, returns the position and radius
+ * in minimapcenter/minimapradius globals.
+ *
+ * @param nearplane distance of the nearplane cutoff
+ * @param farplane distance of the farplane cutoff
+ * @param pos the position of the camera
+ * @param viewdir the direction the camera is pointed
+ * @param returns position of the center of the sphere
+ *
+ * @return radius of the bounding sphere
+ */
 extern float calcfrustumboundsphere(float nearplane, float farplane,  const vec &pos, const vec &viewpos, vec &center);
 
 /**
