@@ -1129,7 +1129,15 @@ void screenquad()
     gle::clearvbo();
 }
 
-//sets screentexcoord0,screentexcoord1 in glsl
+/**
+ * @brief Sets screentexcoord0,screentexcoord1 uniforms in glsl
+ *
+ * @param i sets which screen texture coordinate to set (0 or 1)
+ * @param w width of the drawn quad
+ * @param h height of the drawn quad
+ * @param x x offset
+ * @param y y offset
+ */
 static void setscreentexcoord(int i, float w, float h, float x = 0, float y = 0)
 {
     static std::array<LocalShaderParam, 2> screentexcoord =
