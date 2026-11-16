@@ -95,6 +95,15 @@ extern bool calcspotscissor(const vec &origin, float radius, const vec &dir, int
  * set the screentexcoord0, screentexcoord1 uniforms used to draw the buffer.
  */
 extern void screenquad();
+
+/**
+ * @brief Sets the screen texture coordinates and draws the screenquad vbo.
+ *
+ * Sets the screentexcoord0, screentexcoord1 uniforms before calling screenquad().
+ *
+ * @param sw width of the drawn quad
+ * @param sh height of the drawn quad
+ */
 extern void screenquad(float sw, float sh);
 extern void screenquad(float sw, float sh, float sw2, float sh2);
 extern void screenquadoffset(float x, float y, float w, float h);
