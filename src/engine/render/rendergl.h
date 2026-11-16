@@ -87,6 +87,13 @@ extern void disablepolygonoffset(GLenum type);
 extern bool calcspherescissor(const vec &center, float size, float &sx1, float &sy1, float &sx2, float &sy2, float &sz1, float &sz2);
 extern bool calcbbscissor(const ivec &bbmin, const ivec &bbmax, float &sx1, float &sy1, float &sx2, float &sy2);
 extern bool calcspotscissor(const vec &origin, float radius, const vec &dir, int spot, const vec &spotx, const vec &spoty, float &sx1, float &sy1, float &sx2, float &sy2, float &sz1, float &sz2);
+
+/**
+ * @brief Draws the screenquad vbo at a preset resolution.
+ *
+ * The resolution to draw is set by the setscreentexcoord() function. This will
+ * set the screentexcoord0, screentexcoord1 uniforms used to draw the buffer.
+ */
 extern void screenquad();
 extern void screenquad(float sw, float sh);
 extern void screenquad(float sw, float sh, float sw2, float sh2);
