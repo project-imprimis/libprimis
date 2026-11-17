@@ -116,15 +116,15 @@ extern void debugquad(float x, float y, float w, float h, float tx = 0, float ty
  * If the drawtex is set to the minimap texture, returns the position and radius
  * in minimapcenter/minimapradius globals.
  *
- * @param nearplane distance of the nearplane cutoff
- * @param farplane distance of the farplane cutoff
+ * @param frustumnearplane distance of the nearplane cutoff
+ * @param frustumfarplane distance of the farplane cutoff
  * @param pos the position of the camera
  * @param viewdir the direction the camera is pointed
  * @param returns position of the center of the sphere
  *
  * @return radius of the bounding sphere
  */
-extern float calcfrustumboundsphere(float nearplane, float farplane,  const vec &pos, const vec &viewpos, vec &center);
+extern float calcfrustumboundsphere(float frustumnearplane, float frustumfarplane,  const vec &pos, const vec &viewpos, vec &center);
 
 /**
  * @brief Sets the fog color to zero (black).

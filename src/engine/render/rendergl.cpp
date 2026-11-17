@@ -1339,7 +1339,7 @@ vec minimapcenter(0, 0, 0), //used in iengine
     minimapradius(0, 0, 0), //used in iengine
     minimapscale(0, 0, 0); //used in iengine
 
-float calcfrustumboundsphere(float nearplane, float farplane, const vec &pos, const vec &viewdir, vec &center)
+float calcfrustumboundsphere(float frustumnearplane, float frustumfarplane, const vec &pos, const vec &viewdir, vec &center)
 {
     if(drawtex == Draw_TexMinimap)
     {
@@ -1349,16 +1349,16 @@ float calcfrustumboundsphere(float nearplane, float farplane, const vec &pos, co
 
     float width = std::tan(fov/(2.0f*RAD)),
           height = width / aspect,
-          cdist = ((nearplane + farplane)/2)*(1 + width*width + height*height);
-    if(cdist <= farplane)
+          cdist = ((frustumnearplane + frustumfarplane)/2)*(1 + width*width + height*height);
+    if(cdist <= frustumfarplane)
     {
         center = vec(viewdir).mul(cdist).add(pos);
-        return vec(width*nearplane, height*nearplane, cdist-nearplane).magnitude();
+        return vec(width*frustumnearplane, height*frustumnearplane, cdist-frustumnearplane).magnitude();
     }
     else
     {
-        center = vec(viewdir).mul(farplane).add(pos);
-        return vec(width*farplane, height*farplane, 0).magnitude();
+        center = vec(viewdir).mul(frustumfarplane).add(pos);
+        return vec(width*frustumfarplane, height*frustumfarplane, 0).magnitude();
     }
 }
 
