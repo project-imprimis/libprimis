@@ -710,7 +710,7 @@ bool isthirdperson()
     return player!=camera1 || detachedcamera;
 }
 
-void fixcamerarange()
+static void fixcamerarange()
 {
     constexpr float maxpitch = 90.0f;
     if(camera1->pitch>maxpitch)
