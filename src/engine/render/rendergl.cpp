@@ -700,9 +700,8 @@ static FVARP(sensitivityscale, 1e-4f, 100, 1e4f);
 static VARP(invmouse, 0, 0, 1); //toggles inverting the mouse
 static FVARP(mouseaccel, 0, 0, 1000);
 
-physent *camera1 = nullptr;
-//used in iengine.h
-bool detachedcamera = false;
+physent *camera1 = nullptr; //used in iengine.h
+bool detachedcamera = false; //used in iengine.h
 
 //used in iengine.h
 bool isthirdperson()
