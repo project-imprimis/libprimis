@@ -710,6 +710,14 @@ bool isthirdperson()
     return player!=camera1 || detachedcamera;
 }
 
+/**
+ * @brief Clamps camera range to allowable range.
+ *
+ * Clamps pitch to [-90,90].
+ * Clamps yaw to [0, 360].
+ *
+ * This affects the camera1 object pitch and yaw values.
+ */
 static void fixcamerarange()
 {
     constexpr float maxpitch = 90.0f;
