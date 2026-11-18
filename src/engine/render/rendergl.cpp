@@ -791,7 +791,7 @@ vec calcavatarpos(const vec &pos, float dist)
     scrpos.z = (eyepos.z*(farplane + nearplane) - 2*nearplane*farplane) / (farplane - nearplane);
     scrpos.w = -eyepos.z;
 
-    vec worldposition = camprojmatrix.inverse().perspectivetransform(scrpos);
+    const vec worldposition = camprojmatrix.inverse().perspectivetransform(scrpos);
     vec dir = vec(worldposition).sub(camera1->o).rescale(dist);
     return dir.add(camera1->o);
 }
