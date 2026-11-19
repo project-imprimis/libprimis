@@ -3111,7 +3111,7 @@ struct BatchStack final : LightRect
     uchar flags;
 
     BatchStack() {}
-    BatchStack(uchar x1, uchar y1, uchar x2, uchar y2, ushort offset, ushort numrects, uchar flags = 0) : LightRect(x1, y1, x2, y2), offset(offset), numrects(numrects), flags(flags) {}
+    BatchStack(uchar initx1, uchar inity1, uchar initx2, uchar inity2, ushort initoffset, ushort initnumrects, uchar initflags = 0) : LightRect(initx1, inity1, initx2, inity2), offset(initoffset), numrects(initnumrects), flags(initflags) {}
 };
 
 static void batchlights(const BatchStack &initstack, std::vector<BatchRect> &batchrects, int &lightbatchstacksused, int &lightbatchrectsused)
