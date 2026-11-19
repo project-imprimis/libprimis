@@ -3098,10 +3098,10 @@ struct BatchRect final : LightRect
     ushort idx;
 
     BatchRect() {}
-    BatchRect(const lightinfo &l, ushort idx)
-      : LightRect(l),
-        group((l.shadowmap < 0 ? BatchFlag_NoShadow : 0) | (l.spot > 0 ? BatchFlag_Spotlight : 0)),
-        idx(idx)
+    BatchRect(const lightinfo &initl, ushort initidx)
+      : LightRect(initl),
+        group((initl.shadowmap < 0 ? BatchFlag_NoShadow : 0) | (initl.spot > 0 ? BatchFlag_Spotlight : 0)),
+        idx(initidx)
     {}
 };
 
