@@ -1504,8 +1504,8 @@ int calcspherersmsplits(const vec &center, float radius)
         {
             while(++k < 4)
             {
-                const plane &p = rsm.cull[k];
-                if(p.dist(center) < -radius)
+                const plane &p2 = rsm.cull[k];
+                if(p2.dist(center) < -radius)
                 {
                     return 0;
                 }
