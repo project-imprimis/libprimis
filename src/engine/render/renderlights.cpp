@@ -1475,8 +1475,8 @@ int calcbbrsmsplits(const ivec &bbmin, const ivec &bbmax)
             while(++k < 4)
             {
                 const plane &p = rsm.cull[k];
-                ivec omax(p.x > 0 ? bbmax.x : bbmin.x, p.y > 0 ? bbmax.y : bbmin.y, p.z > 0 ? bbmax.z : bbmin.z);
-                if(omax.dist(p) < 0)
+                ivec omax2(p.x > 0 ? bbmax.x : bbmin.x, p.y > 0 ? bbmax.y : bbmin.y, p.z > 0 ? bbmax.z : bbmin.z);
+                if(omax2.dist(p) < 0)
                 {
                     return 0;
                 }
