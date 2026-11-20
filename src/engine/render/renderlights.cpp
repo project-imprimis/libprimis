@@ -1359,7 +1359,7 @@ class LightRect
         }
     protected:
         //only called by child batchstack object
-        LightRect(uchar x1, uchar y1, uchar x2, uchar y2) : x1(x1), y1(y1), x2(x2), y2(y2) {}
+        LightRect(uchar initx1, uchar inity1, uchar initx2, uchar inity2) : x1(initx1), y1(inity1), x2(initx2), y2(inity2) {}
 };
 
 //batchflag enum is local to this file
