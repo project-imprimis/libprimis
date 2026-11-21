@@ -941,10 +941,10 @@ class lightinfo final
         {
         }
 
-        lightinfo(const vec &o, const vec &color, float radius, int flags = 0, const vec &dir = vec(0, 0, 0), int spot = 0)
-          : ent(-1), shadowmap(-1), flags(flags),
-            o(o), color(color), radius(radius), dist(camera1->o.dist(o)),
-            dir(dir), spot(spot), query(nullptr)
+        lightinfo(const vec &inito, const vec &initcolor, float initradius, int initflags = 0, const vec &initdir = vec(0, 0, 0), int initspot = 0)
+          : ent(-1), shadowmap(-1), flags(initflags),
+            o(inito), color(initcolor), radius(initradius), dist(camera1->o.dist(o)),
+            dir(initdir), spot(initspot), query(nullptr)
         {
             if(spot > 0)
             {
