@@ -1055,9 +1055,9 @@ class lightinfo final
     private:
         void calcspot()
         {
-            quat orient(dir, vec(0, 0, dir.z < 0 ? -1 : 1));
-            spotx = orient.invertedrotate(vec(1, 0, 0));
-            spoty = orient.invertedrotate(vec(0, 1, 0));
+            quat spotorient(dir, vec(0, 0, dir.z < 0 ? -1 : 1));
+            spotx = spotorient.invertedrotate(vec(1, 0, 0));
+            spoty = spotorient.invertedrotate(vec(0, 1, 0));
         }
 
         void calcscissor()
