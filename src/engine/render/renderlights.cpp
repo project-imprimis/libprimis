@@ -1082,6 +1082,16 @@ struct ShadowCacheKey final
     vec dir;
     int spot;
 
+    /**
+     * @brief Returns true if all values in the two objects match.
+     *
+     * This means that the float values in o, radius, dir must be exactly equal,
+     * with no allowance for float error.
+     *
+     * @param y the object to compare equality with
+     *
+     * @return true if all fields are exactly equal
+     */
     bool operator==(const ShadowCacheKey &y) const
     {
         return o == y.o && radius == y.radius && dir == y.dir && spot == y.spot;
