@@ -189,7 +189,7 @@ int getclockmillis()
 //identification info about engine
 std::string enginestr()
 {
-    return "Libprimis v0.70a";
+    return "Libprimis v0.71a";
 }
 
 std::string enginebuilddate()
