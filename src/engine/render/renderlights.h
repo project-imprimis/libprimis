@@ -442,7 +442,7 @@ extern bool debuglights();
  */
 extern void cleanuplights();
 
-extern int avatarmask;
+extern int avatarmask; ///stencil value to use while avatar rendering is enabled
 extern void enableavatarmask();
 extern void disableavatarmask();
 
