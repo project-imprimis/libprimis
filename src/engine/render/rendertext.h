@@ -32,7 +32,7 @@ extern Font *curfont;
  */
 extern int fontwidth();
 
-extern float textscale;
+extern float textscale; /// scale factor (not point size), default 1
 
 /**
  * @brief Reloads all fonts in the font map.
