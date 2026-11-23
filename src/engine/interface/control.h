@@ -34,6 +34,7 @@ enum
     Change_Sound      = 1<<1,
     Change_Shaders    = 1<<2,
 };
+
 extern bool initwarning(const char *desc, int level = Init_Reset, int type = Change_Graphics);
 
 extern int getclockmillis();
