@@ -443,30 +443,24 @@ const char *numberstr(double v)
     return retbuf[retidx];
 }
 
-static void loopiter(ident &id, identstack &stack, const tagval &v)
-{
-    if(id.alias.stack != &stack)
-    {
-        pusharg(id, v, stack);
-        id.flags &= ~Idf_Unknown;
-    }
-    else
-    {
-        if(id.valtype == Value_String)
-        {
-            delete[] id.alias.val.s;
-        }
-        cleancode(id);
-        id.setval(v);
-    }
-}
-
 void loopiter(ident *id, identstack &stack, int i)
 {
     tagval v;
     v.setint(i);
-    loopiter(*id, stack, v);
-}
+    if(id->alias.stack != &stack)
+    {
+        pusharg(*id, v, stack);
+        id->flags &= ~Idf_Unknown;
+    }
+    else
+    {
+        if(id->valtype == Value_String)
+        {
+            delete[] id->alias.val.s;
+        }
+        cleancode(*id);
+        id->setval(v);
+    }}
 
 void loopend(ident *id, identstack &stack)
 {
