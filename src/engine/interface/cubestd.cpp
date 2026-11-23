@@ -201,11 +201,6 @@ bool validateblock(const char *s)
     return brakdepth == 0;
 }
 
-static const char *escapeid(ident &id)
-{
-    return escapeid(id.name);
-}
-
 void writecfg(const char *savedconfig, const char *autoexec, const char *defaultconfig, const char *name)
 {
     std::fstream f;
@@ -244,17 +239,17 @@ void writecfg(const char *savedconfig, const char *autoexec, const char *default
             {
                 case Id_Var:
                 {
-                    f << escapeid(id) << " " << *id.val.storage.i << std::endl;
+                    f << escapeid(id.name) << " " << *id.val.storage.i << std::endl;
                     break;
                 }
                 case Id_FloatVar:
                 {
-                    f << escapeid(id) << " " << floatstr(*id.val.storage.f) << std::endl;
+                    f << escapeid(id.name) << " " << floatstr(*id.val.storage.f) << std::endl;
                     break;
                 }
                 case Id_StringVar:
                 {
-                    f << escapeid(id) << " " << escapestring(*id.val.storage.s) << std::endl;
+                    f << escapeid(id.name) << " " << escapestring(*id.val.storage.s) << std::endl;
                     break;
                 }
             }
@@ -275,7 +270,7 @@ void writecfg(const char *savedconfig, const char *autoexec, const char *default
                     }
                     if(!validateblock(id->alias.val.s))
                     {
-                        f << escapeid(*id) << " = " << escapestring(id->alias.val.s) << std::endl;
+                        f << escapeid(id->name) << " = " << escapestring(id->alias.val.s) << std::endl;
                         break;
                     }
                 }
@@ -283,7 +278,7 @@ void writecfg(const char *savedconfig, const char *autoexec, const char *default
                 case Value_Float:
                 case Value_Integer:
                 {
-                    f << escapeid(*id) << " = [" << id->getstr() << "]" << std::endl;
+                    f << escapeid(id->name) << " = [" << id->getstr() << "]" << std::endl;
                     break;
                 }
             }
