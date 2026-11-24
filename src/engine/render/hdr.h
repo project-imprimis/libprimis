@@ -18,7 +18,7 @@ extern GLenum hdrformat;
  *
  * @return a GL texture format number
  */
-extern int  gethdrformat(int prec, int fallback = GL_RGB);
+extern int gethdrformat(int prec, int fallback = GL_RGB);
 
 /**
  * @brief Cleans up the bloom buffers.
