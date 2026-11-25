@@ -15,7 +15,7 @@
 # -fno-rtti: disable runtime type interpretation, it's not used
 # -fpic: compile position independent code for library creation
 
-CXXFLAGS ?= -ffast-math -Wall -Wextra -Wsuggest-override -Wpedantic -Wno-cast-function-type -Wold-style-cast
+CXXFLAGS ?= -ffast-math -Wall -Wextra -Wmismatched-tags -Wsuggest-override -Wpedantic -Wno-cast-function-type -Wold-style-cast
 CXXFLAGS += -march=x86-64 -fsigned-char -fno-rtti -fpic
 #-Ishared
 CLIENT_INCLUDES=  -Iengine $(INCLUDES) `sdl2-config --cflags`
