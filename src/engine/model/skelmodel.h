@@ -981,7 +981,8 @@ struct skelmodel : animmodel
             void makeskeleton();
             /**
              * @brief Generates a vertex buffer object for an associated vbocache entry
-             * the vbocacheentry passed will have its vbuf assigned to a GL buffer,
+             *
+             * The vbocacheentry passed will have its vbuf assigned to a GL buffer,
              * and if there is no ebuf (element array buffer) the following will
              * occur (summarized):
              *
