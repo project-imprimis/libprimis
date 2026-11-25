@@ -1106,6 +1106,8 @@ struct skelmodel : animmodel
      *
      * @param m must point to a valid animmodel object
      * @param p must point to a valid part object which points to a valid skeleton.
+     *
+     * @return the link type of the related animmodel
      */
     int linktype(const animmodel *m, const part *p) const final;
     bool skeletal() const final;
