@@ -1039,6 +1039,9 @@ struct skelmodel : animmodel
              * @brief Constructs a new skelpart.
              *
              * Calls only the parent part ctor and does not perform any additional initialization.
+             *
+             * @param initmodel the model to initalize with respect to
+             * @param initindex the animation index to initialize
              */
             skelpart(animmodel *initmodel, int initindex = 0);
             virtual ~skelpart();
