@@ -555,6 +555,7 @@ class animmodel : public model
 
                 /**
                  * @brief Points to another part object dependent on this part.
+                 *
                  * The pointed part may be modified in case it is necessary to
                  * link/unlink the pointed part to other dependent parts.
                  */
