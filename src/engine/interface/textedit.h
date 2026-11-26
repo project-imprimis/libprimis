@@ -101,8 +101,8 @@ class Editor final
     public:
         int mode; //editor mode - 1= keep while focused, 2= keep while used in gui, 3= keep forever (i.e. until mode changes)
         bool active, rendered;
-        std::string name;
-        std::string filename;
+        std::string name; //name to query this editor by name with
+        std::string filename; //file that this editor is writing to
 
         int maxx, // maxx=-1 if unlimited line length, otherwise defines line length in chars
             maxy; // maxy=-1 if unlimited lines, 1 if single line editor
