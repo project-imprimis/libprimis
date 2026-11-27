@@ -206,14 +206,14 @@ void multiplayerwarn()
 }
 
 //used in iengine
-bool pointinsel(const selinfo &sel, const vec &origin)
+bool pointinsel(const selinfo &selection, const vec &origin)
 {
-    return(origin.x <= sel.o.x+sel.s.x*sel.grid
-        && origin.x >= sel.o.x
-        && origin.y <= sel.o.y+sel.s.y*sel.grid
-        && origin.y >= sel.o.y
-        && origin.z <= sel.o.z+sel.s.z*sel.grid
-        && origin.z >= sel.o.z);
+    return(origin.x <= selection.o.x+selection.s.x*selection.grid
+        && origin.x >= selection.o.x
+        && origin.y <= selection.o.y+selection.s.y*selection.grid
+        && origin.y >= selection.o.y
+        && origin.z <= selection.o.z+selection.s.z*selection.grid
+        && origin.z >= selection.o.z);
 }
 
 //used in iengine
