@@ -419,11 +419,11 @@ bool editmoveplane(const vec &o, const vec &ray, int d, float off, vec &handle, 
 
 //////////// ready changes to vertex arrays ////////////
 
-static void readychanges(const ivec &bbmin, const ivec &bbmax, std::array<cube, 8> &c, const ivec &cor, int size)
+static void readychanges(const ivec &bbmin, const ivec &bbmax, std::array<cube, 8> &c, const ivec &corigin, int size)
 {
-    LOOP_OCTA_BOX(cor, size, bbmin, bbmax)
+    LOOP_OCTA_BOX(corigin, size, bbmin, bbmax)
     {
-        ivec o(i, cor, size);
+        ivec o(i, corigin, size);
         if(c[i].ext)
         {
             if(c[i].ext->va)             // removes va s so that octarender will recreate
