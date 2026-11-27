@@ -765,7 +765,7 @@ static void packvslots(const cube &c, std::vector<uchar> &buf, std::vector<ushor
             {
                 used.push_back(index);
                 VSlot &vs = *vslots[index];
-                for(uint i = 0; i < sizeof(VSlotHeader); ++i)
+                for(uint j = 0; j < sizeof(VSlotHeader); ++j)
                 {
                     buf.emplace_back();
                 }
