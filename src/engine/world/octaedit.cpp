@@ -1166,15 +1166,15 @@ void makeundo()                        // stores state of selected cubes before 
     makeundo(sel);
 }
 
-void pasteblock(const block3 &b, selinfo &sel, bool local)
+void pasteblock(const block3 &b, selinfo &selection, bool local)
 {
-    sel.s = b.s;
-    int o = sel.orient;
-    sel.orient = b.orient;
+    selection.s = b.s;
+    int o = selection.orient;
+    selection.orient = b.orient;
     const cube *s = b.getcube();
     uint i = 0;
     LOOP_SEL_XYZ(if(!(s[i].isempty()) || s[i].children || s[i].material != Mat_Air) pastecube(s[i], c); i++); // 'transparent'. old opaque by 'delcube; paste'
-    sel.orient = o;
+    selection.orient = o;
 }
 
 struct prefabheader final
