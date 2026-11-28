@@ -488,13 +488,13 @@ void cubeworld::changed(const ivec &bbmin, const ivec &bbmax, bool commit)
     }
 }
 
-void cubeworld::changed(const block3 &sel, bool commit)
+void cubeworld::changed(const block3 &selection, bool commit)
 {
-    if(!sel.s)
+    if(!selection.s)
     {
         return;
     }
-    readychanges(ivec(sel.o).sub(1), ivec(sel.s).mul(sel.grid).add(sel.o).add(1), *worldroot, ivec(0, 0, 0), mapsize()/2);
+    readychanges(ivec(selection.o).sub(1), ivec(selection.s).mul(selection.grid).add(selection.o).add(1), *worldroot, ivec(0, 0, 0), mapsize()/2);
     haschanged = true;
     if(commit)
     {
