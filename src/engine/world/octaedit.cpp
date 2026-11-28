@@ -566,15 +566,15 @@ void freeblock(block3 *b, bool alloced = true)
     }
 }
 
-void selgridmap(const selinfo &sel, uchar *g)
+void selgridmap(const selinfo &selection, uchar *g)
 {
-    for(int z = 0; z < sel.s[D[DIMENSION(sel.orient)]]; ++z)
+    for(int z = 0; z < selection.s[D[DIMENSION(selection.orient)]]; ++z)
     {
-        for(int y = 0; y < sel.s[C[DIMENSION(sel.orient)]]; ++y)
+        for(int y = 0; y < selection.s[C[DIMENSION(selection.orient)]]; ++y)
         {
-            for(int x = 0; x < sel.s[R[DIMENSION(sel.orient)]]; ++x)
+            for(int x = 0; x < selection.s[R[DIMENSION(selection.orient)]]; ++x)
             {
-                blockcube(x,y,z,sel,-sel.grid);
+                blockcube(x,y,z,selection,-selection.grid);
                 *g++ = BITSCAN(lusize);
             }
         }
