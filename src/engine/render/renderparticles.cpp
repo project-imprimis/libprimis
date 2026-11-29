@@ -735,23 +735,23 @@ template<int T>
 class varenderer final : public PartRenderer
 {
     public:
-        varenderer(const char *texname, int type, int stain = -1)
-            : PartRenderer(texname, 3, type, stain),
+        varenderer(const char *inittexname, int inittype, int initstain = -1)
+            : PartRenderer(inittexname, 3, inittype, initstain),
               verts(nullptr), parts(nullptr), maxparts(0), numparts(0), lastupdate(-1), rndmask(0), vbo(0)
         {
-            if(type & PT_HFLIP)
+            if(inittype & PT_HFLIP)
             {
                 rndmask |= 0x01;
             }
-            if(type & PT_VFLIP)
+            if(inittype & PT_VFLIP)
             {
                 rndmask |= 0x02;
             }
-            if(type & PT_ROT)
+            if(inittype & PT_ROT)
             {
                 rndmask |= 0x1F<<2;
             }
-            if(type & PT_RND4)
+            if(inittype & PT_RND4)
             {
                 rndmask |= 0x03<<5;
             }
