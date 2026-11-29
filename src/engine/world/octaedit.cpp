@@ -1166,6 +1166,7 @@ void makeundo()                        // stores state of selected cubes before 
     makeundo(sel);
 }
 
+//used in iengine.h
 void pasteblock(const block3 &b, selinfo &selection, bool local)
 {
     selection.s = b.s;
