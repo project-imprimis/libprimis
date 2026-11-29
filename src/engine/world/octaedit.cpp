@@ -566,7 +566,7 @@ void freeblock(block3 *b, bool alloced = true)
     }
 }
 
-void selgridmap(const selinfo &selection, uchar *g)
+static void selgridmap(const selinfo &selection, uchar *g)
 {
     for(int z = 0; z < selection.s[D[DIMENSION(selection.orient)]]; ++z)
     {
