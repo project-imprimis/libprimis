@@ -513,8 +513,8 @@ ListParticle *ListRenderer::parempty = nullptr;
 class MeterRenderer final : public ListRenderer
 {
     public:
-        MeterRenderer(int type)
-            : ListRenderer(type|PT_NOTEX|PT_LERP|PT_NOLAYER)
+        MeterRenderer(int inittype)
+            : ListRenderer(inittype|PT_NOTEX|PT_LERP|PT_NOLAYER)
         {
         }
 
