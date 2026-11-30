@@ -357,8 +357,8 @@ class ListRenderer : public PartRenderer
             : PartRenderer(texname, texclamp, type, stain), list(nullptr)
         {
         }
-        ListRenderer(int type, int stain = -1)
-            : PartRenderer(type, stain), list(nullptr)
+        ListRenderer(int inittype, int initstain = -1)
+            : PartRenderer(inittype, initstain), list(nullptr)
         {
         }
 
