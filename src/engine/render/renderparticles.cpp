@@ -222,8 +222,8 @@ class PartRenderer
             : tex(nullptr), type(type), stain(stain), texname(texname), texclamp(texclamp)
         {
         }
-        PartRenderer(int type, int stain = -1)
-            : tex(nullptr), type(type), stain(stain), texname(""), texclamp(0)
+        PartRenderer(int inittype, int initstain = -1)
+            : tex(nullptr), type(inittype), stain(initstain), texname(""), texclamp(0)
         {
         }
         virtual ~PartRenderer()
