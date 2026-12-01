@@ -451,17 +451,17 @@ class ListRenderer : public PartRenderer
             {
                 return;
             }
-            for(ListParticle **prev = &list, *cur = list; cur; cur = *prev)
+            for(ListParticle **prev = &list, *current = list; current; current = *prev)
             {
-                if(!owner || cur->owner==owner)
+                if(!owner || current->owner==owner)
                 {
-                    *prev = cur->next;
-                    cur->next = parempty;
-                    parempty = cur;
+                    *prev = current->next;
+                    current->next = parempty;
+                    parempty = current;
                 }
                 else
                 {
-                    prev = &cur->next;
+                    prev = &current->next;
                 }
             }
         }
