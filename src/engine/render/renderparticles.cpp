@@ -353,8 +353,8 @@ static VARP(outlinemeters, 0, 0, 1);
 class ListRenderer : public PartRenderer
 {
     public:
-        ListRenderer(const char *texname, int texclamp, int type, int stain = -1)
-            : PartRenderer(texname, texclamp, type, stain), list(nullptr)
+        ListRenderer(const char *inittexname, int inittexclamp, int inittype, int initstain = -1)
+            : PartRenderer(inittexname, inittexclamp, inittype, initstain), list(nullptr)
         {
         }
         ListRenderer(int inittype, int initstain = -1)
