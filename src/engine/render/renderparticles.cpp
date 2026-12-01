@@ -218,8 +218,8 @@ static constexpr float collideerror  = 1.0f;
 class PartRenderer
 {
     public:
-        PartRenderer(const char *texname, int texclamp, int type, int stain = -1)
-            : tex(nullptr), type(type), stain(stain), texname(texname), texclamp(texclamp)
+        PartRenderer(const char *inittexname, int inittexclamp, int inittype, int initstain = -1)
+            : tex(nullptr), type(inittype), stain(initstain), texname(inittexname), texclamp(inittexclamp)
         {
         }
         PartRenderer(int inittype, int initstain = -1)
