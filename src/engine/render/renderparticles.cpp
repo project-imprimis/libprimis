@@ -78,8 +78,8 @@ class ParticleEmitter final
         float radius;
         int maxfade, lastemit, lastcull;
 
-        ParticleEmitter(const extentity *ent)
-            : ent(ent), maxfade(-1), lastemit(0), lastcull(0), bbmin(ent->o), bbmax(ent->o)
+        ParticleEmitter(const extentity *initent)
+            : ent(initent), maxfade(-1), lastemit(0), lastcull(0), bbmin(ent->o), bbmax(ent->o)
         {}
 
         void finalize()
