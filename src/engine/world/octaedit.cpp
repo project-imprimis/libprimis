@@ -83,10 +83,10 @@ void boxs(int orientation, vec o, const vec &s, float size, bool boxoutline)
 
 //used in iengine.h
 //boxsquare, draws a 2d square at a specified location
-void boxs(int orient, vec origin, const vec &s, bool boxoutline)
+void boxs(int orientation, vec origin, const vec &s, bool boxoutline)
 {
-    int d  = DIMENSION(orient),
-        dc = DIM_COORD(orient);
+    int d  = DIMENSION(orientation),
+        dc = DIM_COORD(orientation);
     float f = boxoutline ? (dc>0 ? 0.2f : -0.2f) : 0;
     origin[D[d]] += dc * s[D[d]] + f;
 
