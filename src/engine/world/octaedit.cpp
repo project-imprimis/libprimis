@@ -42,10 +42,10 @@
 #include "world.h"
 
 //used in iengine.h
-void boxs(int orient, vec o, const vec &s, float size, bool boxoutline)
+void boxs(int orientation, vec o, const vec &s, float size, bool boxoutline)
 {
-    int d  = DIMENSION(orient),
-        dc = DIM_COORD(orient);
+    int d  = DIMENSION(orientation),
+        dc = DIM_COORD(orientation);
     float f = boxoutline ? (dc>0 ? 0.2f : -0.2f) : 0;
     o[D[d]] += dc * s[D[d]] + f;
 
