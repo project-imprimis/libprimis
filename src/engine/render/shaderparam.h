@@ -48,7 +48,7 @@ struct GlobalShaderParamUse final : ShaderParamBinding
     const GlobalShaderParamState *param;
     int version;
 
-    GlobalShaderParamUse(GLint loc, GLsizei size, GLenum format, const GlobalShaderParamState *param, int version);
+    GlobalShaderParamUse(GLint initloc, GLsizei initsize, GLenum initformat, const GlobalShaderParamState *initparam, int initversion);
     void flush();
 };
 

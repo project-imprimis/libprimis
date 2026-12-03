@@ -98,8 +98,8 @@ LocalShaderParamState::LocalShaderParamState(GLint initloc, GLsizei initsize, GL
 
 // globalshaderparamuse
 
-GlobalShaderParamUse::GlobalShaderParamUse(GLint loc, GLsizei size, GLenum format, const GlobalShaderParamState *param, int version) :
-    ShaderParamBinding(loc, size, format),  param(param), version(version)
+GlobalShaderParamUse::GlobalShaderParamUse(GLint initloc, GLsizei initsize, GLenum initformat, const GlobalShaderParamState *initparam, int initversion) :
+    ShaderParamBinding(initloc, initsize, initformat),  param(initparam), version(initversion)
     {
     }
 
