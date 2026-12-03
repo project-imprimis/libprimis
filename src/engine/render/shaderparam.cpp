@@ -23,7 +23,7 @@
 
 //globalshaderparam
 
-GlobalShaderParam::GlobalShaderParam(const char *name) : name(name), param(nullptr) {}
+GlobalShaderParam::GlobalShaderParam(const char *initname) : name(initname), param(nullptr) {}
 
 GlobalShaderParamState &GlobalShaderParam::getglobalparam(const std::string &paramname) const
 {

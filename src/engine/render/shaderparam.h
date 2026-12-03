@@ -165,7 +165,7 @@ class Shader final
 class GlobalShaderParam final
 {
     public:
-        GlobalShaderParam(const char *name);
+        GlobalShaderParam(const char *initname);
 
         GlobalShaderParamState &resolve();
         void setf(float x = 0, float y = 0, float z = 0, float w = 0);
