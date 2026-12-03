@@ -156,6 +156,9 @@ class Shader final
          * For each `//:attrib <string> <int>` found in the passed vertex shader,
          * adds an AttribLoc to this Shader's attriblocs comprising of a string (also stored in shaderparamnames),
          * and the location specified in the second parameter
+         *
+         * @param vs the vertex shader text to use
+         * @param reusevs shader object to get location from
          */
         void genattriblocs(const char *vs, const Shader *reusevs);
         void genuniformlocs(const char *vs, const Shader *reusevs);
