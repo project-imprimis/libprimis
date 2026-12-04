@@ -172,6 +172,15 @@ class Shader final
          * @param usevs shader object to get location from
          */
         void genuniformlocs(const char *vs, const Shader *reusevs);
+
+        /**
+         * @brief Gets the specified variant shader.
+         *
+         * @param col column to retrieve from
+         * @param row row to retrieve from
+         *
+         * @return pointer to the variant shader found, or nullptr if none exists or indices are invalid
+         */
         const Shader *getvariant(int col, int row) const;
 };
 
