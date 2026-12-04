@@ -137,6 +137,13 @@ class Shader final
         void setslotparams();
         void setslotparams(const Slot &slot, const VSlot &vslot);
         void bindprograms();
+
+        /**
+         * @brief Sets this object to the specified variant location.
+         *
+         * @param col the column to set the variant in
+         * @param row the row to set the variant in
+         */
         void setvariant_(int col, int row);
         void set_();
         void allocglslactiveuniforms();
