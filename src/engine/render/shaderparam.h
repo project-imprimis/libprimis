@@ -161,6 +161,16 @@ class Shader final
          * @param reusevs shader object to get location from
          */
         void genattriblocs(const char *vs, const Shader *reusevs);
+
+        /**
+         * @brief Adds uniforms to a shader.
+         *
+         * For each uniform declared in the passed vertex shader, adds a UniformLoc
+         * to this shader corresponding to that uniform.
+         *
+         * @param vs the vertex shader text to use
+         * @param usevs shader object to get location from
+         */
         void genuniformlocs(const char *vs, const Shader *reusevs);
         const Shader *getvariant(int col, int row) const;
 };
