@@ -34,10 +34,10 @@ GlobalShaderParamState &GlobalShaderParam::getglobalparam(const std::string &par
     }
     else
     {
-        GlobalShaderParamState &param = globalparams[paramname];
-        param.buf.fill(-1);
-        param.version = -1;
-        return param;
+        GlobalShaderParamState &gparam = globalparams[paramname];
+        gparam.buf.fill(-1);
+        gparam.version = -1;
+        return gparam;
     }
 }
 
