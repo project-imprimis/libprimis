@@ -84,8 +84,8 @@ std::map<std::string, GlobalShaderParamState> globalparams;
 
 //ShaderParamBinding
 
-ShaderParamBinding::ShaderParamBinding(GLint loc, GLsizei size, GLenum format) :
-    loc(loc), size(size), format(format)
+ShaderParamBinding::ShaderParamBinding(GLint initloc, GLsizei initsize, GLenum initformat) :
+    loc(initloc), size(initsize), format(initformat)
 {
 }
 

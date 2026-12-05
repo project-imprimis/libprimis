@@ -38,7 +38,7 @@ struct ShaderParamBinding
     GLsizei size;
     GLenum format;
 
-    ShaderParamBinding(GLint loc, GLsizei size, GLenum format);
+    ShaderParamBinding(GLint initloc, GLsizei initsize, GLenum initformat);
     ShaderParamBinding() {};
 };
 
