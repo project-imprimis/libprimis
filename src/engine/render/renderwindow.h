@@ -28,6 +28,14 @@ extern void cleargamma();
 extern void getfps(int &fps, int &bestdiff, int &worstdiff);
 
 extern void renderbackground(const char *caption = nullptr, const Texture *mapshot = nullptr, const char *mapname = nullptr, const char *mapinfo = nullptr, bool force = false);
+
+/**
+ * @brief Draws a progress bar at the bottom of the window.
+ *
+ * @param bar percent of the bar to draw filled (0..1)
+ * @param text message to draw inside the bar
+ * @param if true, draws background inside bounds of bar
+ */
 extern void renderprogress(float bar, const char *text, bool background = false);
 
 #endif
