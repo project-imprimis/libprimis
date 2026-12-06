@@ -460,6 +460,12 @@ extern int avatarmask; ///stencil value to use while avatar rendering is enabled
  * Sets the avatarmask global to 0x40 and enables it in OpenGL with that value.
  */
 extern void enableavatarmask();
+
+/**
+ * @brief Disables the avatar mask.
+ *
+ * Sets the avatarmask global to 0 and disables it OpenGL.
+ */
 extern void disableavatarmask();
 
 template<class T>
