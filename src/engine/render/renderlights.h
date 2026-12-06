@@ -411,6 +411,16 @@ extern bool usepacknorm();
  */
 extern void maskgbuffer(const char *mask);
 extern void shadegbuffer();
+
+/**
+ * @brief Sets up various effects if they are enabled.
+ *
+ * Tries to set up the GBuffer, then attempts to set up bloom, ao, volumetrics,
+ * shadows, radiance hints, deferred lights, AA, and the minimap. Those options
+ * which are not enabled mean those respective setup functions are not called.
+ *
+ * @param buf the gbuffer to set up
+ */
 extern void setuplights(GBuffer &buf);
 
 /**
