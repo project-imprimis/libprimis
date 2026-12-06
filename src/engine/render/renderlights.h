@@ -453,6 +453,12 @@ extern bool debuglights();
 extern void cleanuplights();
 
 extern int avatarmask; ///stencil value to use while avatar rendering is enabled
+
+/**
+ * @brief Enables the avatar mask.
+ *
+ * Sets the avatarmask global to 0x40 and enables it in OpenGL with that value.
+ */
 extern void enableavatarmask();
 extern void disableavatarmask();
 
