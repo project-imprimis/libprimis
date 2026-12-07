@@ -9,7 +9,7 @@ namespace mpr
     {
         const clipplanes &p;
 
-        CubePlanes(const clipplanes &p) : p(p) {}
+        CubePlanes(const clipplanes &initp) : p(initp) {}
 
         /**
          * @brief Returns the value of the origin element of this object's clipplanes field.
