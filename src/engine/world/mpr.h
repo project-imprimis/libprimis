@@ -38,7 +38,7 @@ namespace mpr
         int size;
 
         SolidCube(float x, float y, float z, int size) : o(x, y, z), size(size) {}
-        SolidCube(const vec &o, int size) : o(o), size(size) {}
+        SolidCube(const vec &inito, int initsize) : o(inito), size(initsize) {}
         SolidCube(const ivec &inito, int initsize) : o(inito), size(initsize) {}
 
         /**
