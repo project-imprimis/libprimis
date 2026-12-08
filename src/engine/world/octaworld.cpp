@@ -968,6 +968,15 @@ int faceorder(const cube &c, int orient) // gets above 'fv' so that each face is
     return faceconvexity(c, orient)<0 ? 1 : 0;
 }
 
+/**
+ * @brief Gets the edge values for a particular orientation.
+ *
+ * The edge values are returned to the edges reference parameter.
+ *
+ * @param c the cube to query the edges of
+ * @param orient orientation value to look up
+ * @param edges the return edge values
+ */
 static void faceedges(const cube &c, int orient, std::array<uchar, 4> &edges)
 {
     for(size_t k = 0; k < edges.size(); ++k)
