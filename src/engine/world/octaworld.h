@@ -6,6 +6,13 @@
 
 #define CUBE_EDGE(c, d, x, y) ((c).edges[(((d)<<2)+((y)<<1)+(x))])
 
+/**
+ * @brief Returns the opposite orientation for a given orientation value.
+ *
+ * This is equal to the passed value with the last binary digit flipped.
+ *
+ * @return the opposite orientation value
+ */
 extern int oppositeorient(int orient);
 
 enum BlendMapLayers
