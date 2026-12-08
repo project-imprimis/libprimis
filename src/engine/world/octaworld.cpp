@@ -996,7 +996,6 @@ uint faceedges(const cube &c, int orient)
     return u.face;
 }
 
-
 static int genfacevecs(const cube &cu, int orient, const ivec &pos, int size, bool solid, std::array<ivec2, 4> &fvecs, const ivec *v = nullptr)
 {
     int i = 0;
