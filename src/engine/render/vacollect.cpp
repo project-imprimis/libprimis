@@ -431,6 +431,15 @@ class vacollect final
          */
         void clear();
         void setupdata(vtxarray *va);
+
+        /**
+         * @brief Returns if there is no content inside this vertex array collection.
+         *
+         * This returns false if there are any verts, matsurfs, skyindices, grasstris, mapmodels,
+         * or decals inside this vertex array collection.
+         *
+         * @return true if nothing is inside the VA collection
+         */
         bool emptyva();
         void optimize();
         /**
