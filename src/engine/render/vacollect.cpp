@@ -1248,8 +1248,8 @@ void vacollect::addtris(const VSlot &vslot, int orient, const SortKey &key, vert
                         {
                             vt.tangent.w = orientation_bitangent[vslot.rotation][orient].scalartriple(vt.norm.tonormal(), vt.tangent.tonormal()) < 0 ? 0 : 255;
                         }
-                        int i2 = addvert(vt);
-                        if(i2 < 0)
+                        int i2b = addvert(vt);
+                        if(i2b < 0)
                         {
                             return;
                         }
@@ -1262,12 +1262,12 @@ void vacollect::addtris(const VSlot &vslot, int orient, const SortKey &key, vert
                             total += 3;
                             idxs.push_back(i0);
                             idxs.push_back(i1);
-                            idxs.push_back(i2);
-                            i1 = i2;
+                            idxs.push_back(i2b);
+                            i1 = i2b;
                         }
                         else
                         {
-                            start = i0 = i2;
+                            start = i0 = i2b;
                         }
                         ctj = t.next;
                     }
