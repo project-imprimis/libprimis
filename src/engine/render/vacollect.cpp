@@ -48,6 +48,17 @@ class SortKey final
             return tex==o.tex && orient==o.orient && layer==o.layer && alpha==o.alpha;
         }
 
+        /**
+         * @brief Compares two SortKey objects.
+         *
+         * Orders two SortKey objects by alpha value, then layer value, then texture orient,
+         * then shader pointer value, then number of slot params, then texture value.
+         *
+         * @param x first sortkey to sort
+         * @param y second sortkey to sort
+         *
+         * @return true if y compares larger than x
+         */
         static bool sort(const SortKey &x, const SortKey &y)
         {
             if(x.alpha != y.alpha)
