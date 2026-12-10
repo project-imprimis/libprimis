@@ -43,6 +43,11 @@ class SortKey final
          : tex(inittex), orient(initorient), layer(initlayer), alpha(initalpha)
         {}
 
+        /**
+         * @brief Compares two SortKey objects.
+         *
+         * @return true if all fields compare exactly equal
+         */
         bool operator==(const SortKey &o) const
         {
             return tex==o.tex && orient==o.orient && layer==o.layer && alpha==o.alpha;
