@@ -114,6 +114,11 @@ struct DecalKey final
      : tex(inittex), reuse(initreuse)
     {}
 
+    /**
+     * @brief Compares two DecalKey objects.
+     *
+     * @return true if all fields compare exactly equal
+     */
     bool operator==(const DecalKey &o) const
     {
         return tex==o.tex && reuse==o.reuse;
