@@ -105,30 +105,58 @@ struct std::hash<SortKey> final
     }
 };
 
-struct DecalKey final
+class DecalKey final
 {
-    ushort tex, reuse;
+    public:
+        ushort tex, reuse;
 
-    DecalKey() {}
-    DecalKey(ushort inittex, ushort initreuse = 0)
-     : tex(inittex), reuse(initreuse)
-    {}
+        DecalKey() {}
+        DecalKey(ushort inittex, ushort initreuse = 0)
+         : tex(inittex), reuse(initreuse)
+        {}
 
-    /**
-     * @brief Compares two DecalKey objects.
-     *
-     * @return true if all fields compare exactly equal
-     */
-    bool operator==(const DecalKey &o) const
-    {
-        return tex==o.tex && reuse==o.reuse;
-    }
-
-    static bool sort(const DecalKey &x, const DecalKey &y)
-    {
-        if(x.tex == y.tex)
+        /**
+         * @brief Compares two DecalKey objects.
+         *
+         * @return true if all fields compare exactly equal
+         */
+        bool operator==(const DecalKey &o) const
         {
-            if(x.reuse < y.reuse)
+            return tex==o.tex && reuse==o.reuse;
+        }
+
+        static bool sort(const DecalKey &x, const DecalKey &y)
+        {
+            if(x.tex == y.tex)
+            {
+                if(x.reuse < y.reuse)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            const DecalSlot &xs = lookupdecalslot(x.tex, false),
+                            &ys = lookupdecalslot(y.tex, false);
+            if(xs.slot->shader < ys.slot->shader)
+            {
+                return true;
+            }
+            if(xs.slot->shader > ys.slot->shader)
+            {
+                return false;
+            }
+            if(xs.slot->params.size() < ys.slot->params.size())
+            {
+                return true;
+            }
+            if(xs.slot->params.size() > ys.slot->params.size())
+            {
+                return false;
+            }
+            if(x.tex < y.tex)
             {
                 return true;
             }
@@ -137,33 +165,6 @@ struct DecalKey final
                 return false;
             }
         }
-        const DecalSlot &xs = lookupdecalslot(x.tex, false),
-                        &ys = lookupdecalslot(y.tex, false);
-        if(xs.slot->shader < ys.slot->shader)
-        {
-            return true;
-        }
-        if(xs.slot->shader > ys.slot->shader)
-        {
-            return false;
-        }
-        if(xs.slot->params.size() < ys.slot->params.size())
-        {
-            return true;
-        }
-        if(xs.slot->params.size() > ys.slot->params.size())
-        {
-            return false;
-        }
-        if(x.tex < y.tex)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
 };
 
 template<>
