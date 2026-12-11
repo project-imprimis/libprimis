@@ -108,7 +108,7 @@ struct std::hash<SortKey> final
 class DecalKey final
 {
     public:
-        ushort tex, reuse;
+        ushort tex;
 
         DecalKey() {}
         DecalKey(ushort inittex, ushort initreuse = 0)
@@ -165,6 +165,18 @@ class DecalKey final
                 return false;
             }
         }
+
+        void setreuse(ushort r)
+        {
+            reuse = r;
+        }
+
+        ushort getreuse() const
+        {
+            return reuse;
+        }
+    private:
+        ushort reuse;
 };
 
 template<>
@@ -731,7 +743,7 @@ void vacollect::setupdata(vtxarray *va)
             const sortval &t = decalindices[k];
             ElementSet &e = va->decalelems[i];
             e.texture = k.tex;
-            e.reuse = k.reuse;
+            e.reuse = k.getreuse();
             ushort *startbuf = curbuf;
             e.minvert = USHRT_MAX;
             e.maxvert = 0;
@@ -846,7 +858,7 @@ void vacollect::gendecal(const extentity &e, const DecalSlot &s, const DecalKey 
         DecalKey tkey(key);
         if(shouldreuseparams(s, lookupvslot(sk.tex, false)))
         {
-            tkey.reuse = sk.tex;
+            tkey.setreuse(sk.tex);
         }
         for(size_t j = 0; j < t.tris.size(); j += 3)
         {
