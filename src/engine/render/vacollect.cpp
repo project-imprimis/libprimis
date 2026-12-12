@@ -36,7 +36,6 @@ class SortKey final
 {
     public:
         ushort tex;
-        uchar orient;
 
         SortKey() {}
         SortKey(ushort inittex, uchar initorient, uchar initlayer = BlendLayer_Top, uchar initalpha = Alpha_None)
@@ -105,8 +104,14 @@ class SortKey final
             return layer;
         }
 
+        uchar getorient() const
+        {
+            return orient;
+        }
+
     private:
-        uchar layer,
+        uchar orient,
+              layer,
               alpha;
 };
 
@@ -687,7 +692,7 @@ void vacollect::setupdata(vtxarray *va)
             const sortval &t = indices[k];
             ElementSet &e = va->texelems[i];
             e.texture = k.tex;
-            e.attrs.orient = k.orient;
+            e.attrs.orient = k.getorient();
             e.attrs.layer = k.getlayer();
             const ushort *startbuf = curbuf;
             e.minvert = USHRT_MAX;
