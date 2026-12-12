@@ -36,7 +36,7 @@ class SortKey final
 {
     public:
         ushort tex;
-        uchar orient, layer;
+        uchar orient;
 
         SortKey() {}
         SortKey(ushort inittex, uchar initorient, uchar initlayer = BlendLayer_Top, uchar initalpha = Alpha_None)
@@ -100,8 +100,14 @@ class SortKey final
             return alpha;
         }
 
+        uchar getlayer() const
+        {
+            return layer;
+        }
+
     private:
-        uchar alpha;
+        uchar layer,
+              alpha;
 };
 
 template<>
@@ -682,7 +688,7 @@ void vacollect::setupdata(vtxarray *va)
             ElementSet &e = va->texelems[i];
             e.texture = k.tex;
             e.attrs.orient = k.orient;
-            e.attrs.layer = k.layer;
+            e.attrs.layer = k.getlayer();
             const ushort *startbuf = curbuf;
             e.minvert = USHRT_MAX;
             e.maxvert = 0;
@@ -859,7 +865,7 @@ void vacollect::gendecal(const extentity &e, const DecalSlot &s, const DecalKey 
     for(size_t i = 0; i < texs.size(); i++)
     {
         const SortKey &sk = texs[i];
-        if(sk.layer == BlendLayer_Blend || sk.getalpha() != Alpha_None)
+        if(sk.getlayer() == BlendLayer_Blend || sk.getalpha() != Alpha_None)
         {
             continue;
         }
