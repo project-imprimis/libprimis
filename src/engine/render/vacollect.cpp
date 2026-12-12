@@ -35,8 +35,6 @@ enum AlphaState
 class SortKey final
 {
     public:
-        ushort tex;
-
         SortKey() {}
         SortKey(ushort inittex, uchar initorient, uchar initlayer = BlendLayer_Top, uchar initalpha = Alpha_None)
          : tex(inittex), orient(initorient), layer(initlayer), alpha(initalpha)
@@ -109,7 +107,13 @@ class SortKey final
             return orient;
         }
 
+        ushort gettex() const
+        {
+            return orient;
+        }
+
     private:
+        ushort tex;
         uchar orient,
               layer,
               alpha;
@@ -120,7 +124,7 @@ struct std::hash<SortKey> final
 {
     size_t operator()(const SortKey &k) const
     {
-        return k.tex;
+        return k.gettex();
     }
 };
 
@@ -691,7 +695,7 @@ void vacollect::setupdata(vtxarray *va)
             const SortKey &k = texs[i];
             const sortval &t = indices[k];
             ElementSet &e = va->texelems[i];
-            e.texture = k.tex;
+            e.texture = k.gettex();
             e.attrs.orient = k.getorient();
             e.attrs.layer = k.getlayer();
             const ushort *startbuf = curbuf;
@@ -880,9 +884,9 @@ void vacollect::gendecal(const extentity &e, const DecalSlot &s, const DecalKey 
             continue;
         }
         DecalKey tkey(key);
-        if(shouldreuseparams(s, lookupvslot(sk.tex, false)))
+        if(shouldreuseparams(s, lookupvslot(sk.gettex(), false)))
         {
-            tkey.setreuse(sk.tex);
+            tkey.setreuse(sk.gettex());
         }
         for(size_t j = 0; j < t.tris.size(); j += 3)
         {
@@ -1167,13 +1171,13 @@ static int setcubevisibility(cube &c, const ivec &co, int size)
 //verts array must be >= Face_MaxVerts + 1 and >= numverts long
 void vacollect::addtris(const VSlot &vslot, int orient, const SortKey &key, vertex *tverts, const int *index, int numverts, int tj)
 {
-    int &total = key.tex == Default_Sky ? skytris : worldtris,
+    int &total = key.gettex() == Default_Sky ? skytris : worldtris,
          edge  = orient*(Face_MaxVerts+1);
     for(int i = 0; i < numverts-2; ++i)
     {
         if(index[0]!=index[i+1] && index[i+1]!=index[i+2] && index[i+2]!=index[0])
         {
-            std::vector<ushort> &idxs = key.tex == Default_Sky ? skyindices : indices[key].tris;
+            std::vector<ushort> &idxs = key.gettex() == Default_Sky ? skyindices : indices[key].tris;
             int left  = index[0],
                 mid   = index[i+1],
                 right = index[i+2],
