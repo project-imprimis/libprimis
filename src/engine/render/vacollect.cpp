@@ -109,7 +109,7 @@ class SortKey final
 
         ushort gettex() const
         {
-            return orient;
+            return tex;
         }
 
     private:
