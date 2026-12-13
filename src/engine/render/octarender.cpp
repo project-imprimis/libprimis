@@ -72,6 +72,15 @@ struct EdgeGroup final
 
     EdgeGroup();
 
+    /**
+     * @brief Checks that two edge groups have the same slope and origin
+     *
+     * Does not check the axis of the edge group.
+     *
+     * @param y the edge group to check against
+     *
+     * @return true if the slope and origin are identical
+     */
     bool operator==(const EdgeGroup &y) const
     {
         return slope==y.slope && origin==y.origin;
