@@ -104,6 +104,14 @@ class Shader final
         bool invalid() const;
         bool deferred() const;
         bool loaded() const;
+
+        /**
+         * @brief Returns whether this shader has the dynamic bit set.
+         *
+         * This is saved in the Shader_Dynamic bit of the type field.
+         *
+         * @return true if this shader is dynamic
+         */
         bool isdynamic() const;
         int numvariants(int row) const;
         void addvariant(int row, Shader *s);
