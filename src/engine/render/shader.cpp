@@ -726,10 +726,12 @@ bool Shader::invalid() const
 {
     return (type & Shader_Invalid) != 0;
 }
+
 bool Shader::deferred() const
 {
     return (type & Shader_Deferred) != 0;
 }
+
 bool Shader::loaded() const
 {
     return !(type&(Shader_Deferred | Shader_Invalid));
