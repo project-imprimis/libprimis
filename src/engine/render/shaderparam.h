@@ -110,6 +110,14 @@ class Shader final
          * @return true if this shader is invalid
          */
         bool invalid() const;
+
+        /**
+         * @brief Returns whether this shader has the deferred bit set.
+         *
+         * This is saved in the Shader_Deferred bit of the type field.
+         *
+         * @return true if this shader is deferred
+         */
         bool deferred() const;
         bool loaded() const;
 
