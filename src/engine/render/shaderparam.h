@@ -101,6 +101,14 @@ class Shader final
 
         void flushparams();
         void force();
+        /**
+         * @brief Returns whether this shader has the invalid bit set.
+         *
+         * This is saved in the Shader_Invalid bit of the type field. This may be
+         * caused by cleanup() or calling force() on a deferred shader.
+         *
+         * @return true if this shader is invalid
+         */
         bool invalid() const;
         bool deferred() const;
         bool loaded() const;
