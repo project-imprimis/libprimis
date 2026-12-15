@@ -146,6 +146,15 @@ class Shader final
         void set();
         void setslot();
         void set(const Slot &slot, const VSlot &vslot);
+
+        /**
+         * @brief Attempts to compile and link the shader.
+         *
+         * Uses the reusevs/reuseps for the vertex and fragment shader if vsstr/psstr
+         * is not set and reusevs/reuseps are available.
+         *
+         * @return true if the program was successfully assigned to
+         */
         bool compile();
         void cleanup(bool full = false);
         void reusecleanup();
