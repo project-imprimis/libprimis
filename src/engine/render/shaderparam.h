@@ -119,6 +119,15 @@ class Shader final
          * @return true if this shader is deferred
          */
         bool deferred() const;
+
+        /**
+         * @brief Returns whether this shader is valid and not deferred.
+         *
+         * This is saved in the Shader_Dynamic bit of the type field.
+         * See invalid() for documentation of the Invalid bit in `type`.
+         *
+         * @return true if this shader neither invalid nor deferred.
+         */
         bool loaded() const;
 
         /**
