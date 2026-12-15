@@ -1571,6 +1571,11 @@ static void shader(const int *type, const char *name, const char *vs, const char
 
 namespace ShaderMgr
 {
+    /**
+     * This bool is set to true during the execution of shader_new() and variantshader_new() and indicates
+     * a shader is currently being set up. This is set to false if an error occurs
+     * during creation of a shader or at the end of shader_new() and variantshader_new()
+     */
     static bool adding_shader = false;
     static std::vector<std::pair<std::string, std::string>> shader_defines;
     static std::vector<std::string> shader_includes_vs, shader_includes_fs;
