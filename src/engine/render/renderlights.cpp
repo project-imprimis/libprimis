@@ -74,9 +74,9 @@ static Shader *loadbilateralshader(int pass)
         return nullshader;
     }
     std::string opts;
-    bool linear = aoreducedepth && (aoreduce || aoreducedepth > 1),
-         upscale = aoreduce && aobilateralupscale,
-         reduce = aoreduce && (upscale || (!linear && !aopackdepth));
+    const bool linear = aoreducedepth && (aoreduce || aoreducedepth > 1),
+               upscale = aoreduce && aobilateralupscale,
+               reduce = aoreduce && (upscale || (!linear && !aopackdepth));
     if(reduce)
     {
         opts.push_back('r');
