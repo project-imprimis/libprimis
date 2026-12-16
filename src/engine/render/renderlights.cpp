@@ -509,8 +509,8 @@ void GBuffer::setupmsbuffer(int w, int h)
     msaapositions.clear();
     for(int i = 0; i < msaasamples; ++i)
     {
-        GLfloat vals[2];
-        glGetMultisamplefv(GL_SAMPLE_POSITION, i, vals);
+        std::array<GLfloat, 2> vals;
+        glGetMultisamplefv(GL_SAMPLE_POSITION, i, vals.data());
         msaapositions.emplace_back(vec2(vals[0], vals[1]));
     }
 
