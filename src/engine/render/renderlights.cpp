@@ -62,7 +62,8 @@ static VARFP(gscale, 25, 100, 100, gbuf.cleanupgbuffer()); //size of g buffer, a
 static VARFP(gscalecubic, 0, 0, 1, gbuf.cleanupgbuffer()); //g-buffer scale cubic: use cubic interpolation for g buffer upscaling to screen output
 static VARFP(gscalenearest, 0, 0, 1, gbuf.cleanupgbuffer()); //g buffer nearest neighbor interpolation
 
-matrix4 worldmatrix, screenmatrix;
+matrix4 worldmatrix, //used in aa,rh,water
+        screenmatrix; //used in aa
 
 static std::array<Shader *, 2> bilateralshader = { nullptr, nullptr };
 
