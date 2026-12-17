@@ -87,9 +87,9 @@ class TTFRenderer final
             int h; /// height of texture in pixels
         };
 
-        TTF_Font* f;                         //the current working font
-        std::map<int, TTF_Font *> fontcache; //different sizes of the font are cached in a map which maps them to their size in pt
-        const char * path;                   //the path which the font was originally found, so it can load other font sizes if needed
+        TTF_Font* f;                         ///the current working font
+        std::map<int, TTF_Font *> fontcache; ///caches different sizes of the font in a map which maps them to their size in pt
+        const char * path;                   ///the path which the font was originally found, so it can load other font sizes if needed
 
         /**
          * @brief Draws a message to a GL buffer.
