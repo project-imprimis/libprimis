@@ -77,8 +77,8 @@ class TTFRenderer final
          * @return ivec2 containing x,y size in pixels
          */
         ivec2 ttfsize(std::string_view message);
-    private:
 
+    private:
         // TTF Surface information
         struct TTFSurface final
         {
