@@ -785,24 +785,24 @@ void GBuffer::setupgbuffer()
     }
 }
 
-    void GBuffer::cleanupgbuffer()
-    {
-        if(gfbo)       { glDeleteFramebuffers(1, &gfbo);        gfbo       = 0; }
-        if(gdepthtex)  { glDeleteTextures(1, &gdepthtex);        gdepthtex  = 0; }
-        if(gcolortex)  { glDeleteTextures(1, &gcolortex);        gcolortex  = 0; }
-        if(gnormaltex) { glDeleteTextures(1, &gnormaltex);       gnormaltex = 0; }
-        if(gglowtex)   { glDeleteTextures(1, &gglowtex);         gglowtex   = 0; }
-        if(gstencilrb) { glDeleteRenderbuffers(1, &gstencilrb); gstencilrb = 0; }
-        if(gdepthrb)   { glDeleteRenderbuffers(1, &gdepthrb);   gdepthrb   = 0; }
-        if(hdrfbo)     { glDeleteFramebuffers(1, &hdrfbo);      hdrfbo     = 0; }
-        if(hdrtex)     { glDeleteTextures(1, &hdrtex);           hdrtex     = 0; }
-        if(refractfbo) { glDeleteFramebuffers(1, &refractfbo);  refractfbo = 0; }
-        if(refracttex) { glDeleteTextures(1, &refracttex);       refracttex = 0; }
-        gw = gh = -1;
-        cleanupscale();
-        cleanupmsbuffer();
-        cleardeferredlightshaders();
-    }
+void GBuffer::cleanupgbuffer()
+{
+    if(gfbo)       { glDeleteFramebuffers(1, &gfbo);        gfbo       = 0; }
+    if(gdepthtex)  { glDeleteTextures(1, &gdepthtex);       gdepthtex  = 0; }
+    if(gcolortex)  { glDeleteTextures(1, &gcolortex);       gcolortex  = 0; }
+    if(gnormaltex) { glDeleteTextures(1, &gnormaltex);      gnormaltex = 0; }
+    if(gglowtex)   { glDeleteTextures(1, &gglowtex);        gglowtex   = 0; }
+    if(gstencilrb) { glDeleteRenderbuffers(1, &gstencilrb); gstencilrb = 0; }
+    if(gdepthrb)   { glDeleteRenderbuffers(1, &gdepthrb);   gdepthrb   = 0; }
+    if(hdrfbo)     { glDeleteFramebuffers(1, &hdrfbo);      hdrfbo     = 0; }
+    if(hdrtex)     { glDeleteTextures(1, &hdrtex);          hdrtex     = 0; }
+    if(refractfbo) { glDeleteFramebuffers(1, &refractfbo);  refractfbo = 0; }
+    if(refracttex) { glDeleteTextures(1, &refracttex);      refracttex = 0; }
+    gw = gh = -1;
+    cleanupscale();
+    cleanupmsbuffer();
+    cleardeferredlightshaders();
+}
 
 void GBuffer::resolvemsaadepth(int w, int h) const
 {
