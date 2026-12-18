@@ -878,7 +878,7 @@ void GBuffer::viewdepth() const
     debugquad(0, 0, w, h, 0, 0, gw, gh);
 }
 
-static VAR(debugstencil, 0, 0, 0xFF);
+static VAR(debugstencil, 0, 0, 0xFF); //mask value for stencil debugging, 0 to disable debugging
 
 void viewstencil()
 {
