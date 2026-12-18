@@ -911,7 +911,7 @@ void viewstencil()
     debugquad(0, 0, w, h, 0, 0, gw, gh);
 }
 
-static VAR(debugrefract, 0, 0, 1);
+static VAR(debugrefract, 0, 0, 1); //toggles debug mode for refraction (either in cornner or full screen depending on debugfullscreen)
 
 void GBuffer::viewrefract()
 {
