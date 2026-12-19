@@ -925,7 +925,7 @@ void GBuffer::viewrefract()
 
 PackNode shadowatlaspacker(0, 0, shadowatlassize, shadowatlassize);
 
-VAR(smminradius, 0, 16, 10000);
+static VAR(smminradius, 0, 16, 10000);
 
 class lightinfo final
 {
