@@ -925,7 +925,7 @@ void GBuffer::viewrefract()
 
 PackNode shadowatlaspacker(0, 0, shadowatlassize, shadowatlassize);
 
-static VAR(smminradius, 0, 16, 10000);
+static VAR(smminradius, 0, 16, 10000); //shadow map minimum radius, used in noshadow() and calcshadowinfo()
 
 class lightinfo final
 {
