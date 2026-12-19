@@ -1007,6 +1007,14 @@ class lightinfo final
             return (flags&LightEnt_Volumetric) != 0;
         }
 
+        /**
+         * @brief  Returns the bounding box encompassing the passed values and this lightinfo's bounds.
+         *
+         * @param dx1 -x corner
+         * @param dy1 -y corner
+         * @param dx2 +x corner
+         * @param dy2 +y corner
+         */
         void addscissor(float &dx1, float &dy1, float &dx2, float &dy2) const
         {
             dx1 = std::min(dx1, sx1);
