@@ -4,7 +4,6 @@
 class CascadedShadowMap final
 {
     public:
-        static const int csmmaxsplits = 8;
 
         enum CSMProp : int
         {
@@ -36,6 +35,7 @@ class CascadedShadowMap final
             vec center, bounds;         // max extents of shadowmap in sunlight model space
             std::array<plane, 4> cull;  // world space culling planes of the split's projected sides
         };
+        static const int csmmaxsplits = 8;
         std::array<SplitInfo, csmmaxsplits> splits; // per-split parameters
 
         /**
