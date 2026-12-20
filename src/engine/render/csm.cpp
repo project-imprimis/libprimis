@@ -37,7 +37,6 @@ CascadedShadowMap::CascadedShadowMap() : csmmaxsize(768), csmnearplane(1),
 
 bool CascadedShadowMap::setcsmproperty(int index, float value)
 {
-
     switch(index)
     {
         case MaxSize:
@@ -425,7 +424,7 @@ void CascadedShadowMap::bindparams()
     static GlobalShaderParam csmtc("csmtc"),
                              csmoffset("csmoffset");
     vec4<float> *csmtcv = csmtc.reserve<vec4<float>>();
-    vec  *csmoffsetv = csmoffset.reserve<vec>();
+    vec *csmoffsetv = csmoffset.reserve<vec>();
     for(int i = 0; i < csmsplits; ++i)
     {
         CascadedShadowMap::SplitInfo &split = splits[i];
