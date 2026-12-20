@@ -427,7 +427,7 @@ void CascadedShadowMap::bindparams()
     vec *csmoffsetv = csmoffset.reserve<vec>();
     for(int i = 0; i < csmsplits; ++i)
     {
-        CascadedShadowMap::SplitInfo &split = splits[i];
+        const CascadedShadowMap::SplitInfo &split = splits[i];
         if(split.idx < 0)
         {
             continue;
