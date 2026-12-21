@@ -65,7 +65,7 @@ namespace //internal functionality not seen by other files
 
     VAR(maxgrass, 10, 10000, 10000);            //number of grass squares allowed to be rendered at a time
 
-    struct grassgroup final
+    struct GrassGroup final
     {
         const GrassTri *tri;
         int tex,
@@ -73,7 +73,7 @@ namespace //internal functionality not seen by other files
             numquads;
     };
 
-    std::vector<grassgroup> grassgroups;
+    std::vector<GrassGroup> grassgroups;
 
     constexpr int numgrassoffsets = 32;
 
@@ -112,7 +112,7 @@ namespace //internal functionality not seen by other files
      * @brief w grass wedge geometry information
      * @brief tex the grass texture to apply
      */
-    void gengrassquads(grassgroup *&group, const GrassWedge &w, const GrassTri &g, const Texture *tex)
+    void gengrassquads(GrassGroup *&group, const GrassWedge &w, const GrassTri &g, const Texture *tex)
     {
         float t = camera1->o.dot(w.dir);
         int tstep = static_cast<int>(std::ceil(t/grassstep));
@@ -253,7 +253,7 @@ namespace //internal functionality not seen by other files
 
             if(!group)
             {
-                grassgroup newgroup;
+                GrassGroup newgroup;
                 newgroup.tri = &g;
                 newgroup.tex = tex->id;
                 newgroup.offset = grassverts.size()/4;
@@ -317,7 +317,7 @@ namespace //internal functionality not seen by other files
                 }
                 s.grasstex = textureload(s.grass, 2);
             }
-            grassgroup *group = nullptr;
+            GrassGroup *group = nullptr;
             for(const GrassWedge &w : grasswedges)
             {
                 if(w.bound1.dist(g.center) > g.radius || w.bound2.dist(g.center) > g.radius)
@@ -417,7 +417,7 @@ void rendergrass()
     GLOBALPARAMF(grasstest, grasstest); //toggles use of grass (depth) test shader
 
     int texid = -1;
-    for(const grassgroup &g : grassgroups)
+    for(const GrassGroup &g : grassgroups)
     {
         if(texid != g.tex)
         {
