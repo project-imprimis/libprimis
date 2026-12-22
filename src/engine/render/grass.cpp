@@ -303,7 +303,7 @@ namespace //internal functionality not seen by other files
             {
                 continue;
             }
-            float dist = g.center.dist(camera1->o);
+            const float dist = g.center.dist(camera1->o);
             if(dist - g.radius > grassdist)
             {
                 continue;
