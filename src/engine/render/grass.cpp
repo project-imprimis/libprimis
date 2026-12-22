@@ -114,25 +114,25 @@ namespace //internal functionality not seen by other files
      */
     void gengrassquads(GrassGroup *&group, const GrassWedge &w, const GrassTri &g, const Texture *tex)
     {
-        float t = camera1->o.dot(w.dir);
-        int tstep = static_cast<int>(std::ceil(t/grassstep));
-        float tstart = tstep*grassstep,
-              t0 = w.dir.dot(g.v[0]),
-              t1 = w.dir.dot(g.v[1]),
-              t2 = w.dir.dot(g.v[2]),
-              t3 = w.dir.dot(g.v[3]),
-              tmin = std::min(std::min(t0, t1), std::min(t2, t3)),
-              tmax = std::max(std::max(t0, t1), std::max(t2, t3));
+        const float t = camera1->o.dot(w.dir);
+        const int tstep = static_cast<int>(std::ceil(t/grassstep));
+        const float tstart = tstep*grassstep,
+                        t0 = w.dir.dot(g.v[0]),
+                        t1 = w.dir.dot(g.v[1]),
+                        t2 = w.dir.dot(g.v[2]),
+                        t3 = w.dir.dot(g.v[3]),
+                        tmin = std::min(std::min(t0, t1), std::min(t2, t3)),
+                        tmax = std::max(std::max(t0, t1), std::max(t2, t3));
         if(tmax < tstart || tmin > t + grassdist)
         {
             return;
         }
-        int minstep = std::max(static_cast<int>(std::ceil(tmin/grassstep)) - tstep, 1),
-            maxstep = static_cast<int>(std::floor(std::min(tmax, t + grassdist)/grassstep)) - tstep,
-            numsteps = maxstep - minstep + 1;
+        const int minstep = std::max(static_cast<int>(std::ceil(tmin/grassstep)) - tstep, 1),
+                  maxstep = static_cast<int>(std::floor(std::min(tmax, t + grassdist)/grassstep)) - tstep,
+                  numsteps = maxstep - minstep + 1;
 
-        float texscale = (grassscale*tex->ys)/static_cast<float>(grassheight*tex->xs),
-              animscale = grassheight*texscale;
+        const float texscale = (grassscale*tex->ys)/static_cast<float>(grassheight*tex->xs),
+                    animscale = grassheight*texscale;
         vec tc;
         tc.cross(g.surface, w.dir).mul(texscale);
 
@@ -163,14 +163,14 @@ namespace //internal functionality not seen by other files
         float rightdist = leftdist;
         const vec *rightv = leftv;
 
-        vec across(w.across.x, w.across.y, g.surface.zdelta(w.across)),
-            leftdir(0, 0, 0),
+        const vec across(w.across.x, w.across.y, g.surface.zdelta(w.across));
+        vec leftdir(0, 0, 0),
             rightdir(0, 0, 0),
             leftp = *leftv,
             rightp = *rightv;
-        float taperdist = grassdist*grasstaper,
-              taperscale = 1.0f / (grassdist - taperdist),
-              dist = maxstep*grassstep + tstart,
+        const float taperdist = grassdist*grasstaper,
+              taperscale = 1.0f / (grassdist - taperdist);
+        float dist = maxstep*grassstep + tstart,
               leftb = 0,
               rightb = 0,
               leftdb = 0,
@@ -267,13 +267,13 @@ namespace //internal functionality not seen by other files
 
             group->numquads++;
 
-            float tcoffset = grassoffsets[offset%numgrassoffsets],
-                  animoffset = animscale*grassanimoffsets[offset%numgrassoffsets],
-                  tc1 = tc.dot(p1) + tcoffset,
-                  tc2 = tc.dot(p2) + tcoffset,
-                  fade = dist - t > taperdist ? (grassdist - (dist - t))*taperscale : 1,
-                  height = grassheight * fade;
-            vec4<uchar> color(grasscolor, 255);
+            const float tcoffset = grassoffsets[offset%numgrassoffsets],
+                        animoffset = animscale*grassanimoffsets[offset%numgrassoffsets],
+                        tc1 = tc.dot(p1) + tcoffset,
+                        tc2 = tc.dot(p2) + tcoffset,
+                        fade = dist - t > taperdist ? (grassdist - (dist - t))*taperscale : 1,
+                        height = grassheight * fade;
+            const vec4<uchar> color(grasscolor, 255);
     //=====================================================================GRASSVERT
             #define GRASSVERT(n, tcv, modify) { \
                 GrassVert gv; \
