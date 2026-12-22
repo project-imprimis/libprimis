@@ -380,7 +380,7 @@ void generategrass()
         glGenBuffers(1, &grassvbo);
     }
     gle::bindvbo(grassvbo);
-    int size = grassverts.size()*sizeof(GrassVert);
+    const int size = grassverts.size()*sizeof(GrassVert);
     grassvbosize = std::max(grassvbosize, size);
     glBufferData(GL_ARRAY_BUFFER, grassvbosize, size == grassvbosize ? grassverts.data() : nullptr, GL_STREAM_DRAW);
     if(size != grassvbosize)
