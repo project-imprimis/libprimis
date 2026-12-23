@@ -310,6 +310,11 @@ struct skelmodel : animmodel
         dualquat *bdata; //array of size numinterpbones
         int version; //caching version
 
+        /**
+         * @brief Initializes a new skelcache entry.
+         *
+         * Sets the data pointer to null and the version to the invalid value (-1).
+         */
         skelcacheentry();
 
         /**
