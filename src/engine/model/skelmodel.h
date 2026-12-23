@@ -302,6 +302,12 @@ struct skelmodel : animmodel
          * @return true if vbuf does not exist, false otherwise
          */
         bool check() const;
+
+        /**
+         * @brief Initializes a new vbocache entry.
+         *
+         * Sets the vbuf GL handle to 0 (unset) and the owner to the invalid value (-1).
+         */
         vbocacheentry();
     };
 
